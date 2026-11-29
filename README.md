@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-52-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-53-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -19,7 +19,7 @@
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
 | [**⚡ Harness**](./harness) | 에이전트 실행 환경, 벤치마크 평가, 런타임 제어 | Agent Harness, Eval Harness, Execution Boundary | 12 |
-| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량 | Agent Skills, Tool-Use, Computer Use | 15 |
+| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량 | Agent Skills, Tool-Use, Computer Use | 16 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 3 |
 | [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론 | LLM Apps, Pretraining Reproduction, Production Reasoning | 3 |
 
@@ -108,6 +108,8 @@
   *Verification as a Stage Boundary* — 5개 스킬·35개 모드로 연구질문→집필→리뷰→수정→제출을 10단계로 오케스트레이션하고, Stage 2.5/4.5 무결성 게이트에 M1–M7 실패 체크리스트와 위험 계층화 표본 검증을 붙이며, 결정론적 인용 실재 게이트(제목 유사도 0.70)와 위치자 앵커·선택형 주장 감사(FNR 0.15 미만·FPR 0.10 미만 기준), 1–5점 철회 문턱 프로토콜로 반박 아첨을 억제하는 연구 스킬 스위트.
 - [**inference-optimisation (`sybil-solutions/inference-optimisation-skill`)**](./skills/sybil-solutions-inference-optimisation-skill.md) ⭐ `2.2k+`  
   *Ceilings Before Flags* — 측정 대역폭·FLOPs로 디코드·프리필·TTFT·KV 상한을 먼저 계산하고, 통제–지원자–통제 교차 배치와 중앙값 6개·지표 3% 후퇴 금지로 후보를 판정하며, 긴 컨텍스트 바늘·동시 전장 소크·6단계 수용 게이트로 자격을 확인하는 로컬 LLM 서빙 힐클라임 스킬(Arc B390에서 디코드 43.6→53 tok/s, 256K 프리필 297→628 tok/s).
+- [**Skills CLI (`vercel-labs/skills`)**](./skills/vercel-labs-skills.md) ⭐ `41.4k+`  
+  *Distribution as the Missing Layer* — SKILL.md 폴더를 프레임 SHA-256과 커밋 좌표로 고정하는 v2 잠금 파일, 79개 에이전트·64개 경로 쌍 위의 정본·링크 사영, 57개 컨테이너를 세 단계까지 걷는 발견 규칙, 154만 스킬 리더보드와 3사 감사 노출로 구성된 에이전트 스킬용 패키지 매니저.
 
 ### 6. Agent Systems & Swarms
 - [**ruflo (`ruvnet/ruflo`)**](./agent/ruvnet-ruflo.md) ⭐ `81k+`  
@@ -155,7 +157,7 @@
    - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분
    - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
-   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행)
+   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영)
    - **LLM/자동화 (LLM & Automation)**: 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획)
 2. **분석 기준**:
    - 아키텍처 및 핵심 구조 요약
