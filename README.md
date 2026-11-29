@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-54-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-55-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -18,7 +18,7 @@
 | [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 서빙 인프라 | SAM 2, vLLM, Visual Foundation, Serving Systems | 2 |
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
-| [**⚡ Harness**](./harness) | 에이전트 실행 환경, 벤치마크 평가, 런타임 제어 | Agent Harness, Eval Harness, Execution Boundary | 12 |
+| [**⚡ Harness**](./harness) | 에이전트 실행 환경, 벤치마크 평가, 런타임 제어 | Agent Harness, Eval Harness, Execution Boundary | 13 |
 | [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량 | Agent Skills, Tool-Use, Computer Use | 17 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 3 |
 | [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론 | LLM Apps, Pretraining Reproduction, Production Reasoning | 3 |
@@ -76,6 +76,8 @@
   *Screen as the Only API* — 27개 연산 어휘 하나로 iPhone 미러링·adb Android·클라우드 폰을 같은 헬퍼로 조작하고, 픽셀에서 전역 좌표로의 사상과 `tree`/`pixels` 출처 표지, 화면 이동 기반 리스트 종료 판정, SkyLight 이벤트 레코드로 포커스를 빼앗지 않는 입력을 구현한 모바일 조작 하네스.
 - [**rea-video (`JuneYaooo/rea-video`)**](./harness/JuneYaooo-rea-video.md) ⭐ `14k+`  
   *Evidence Before Verdict* — 96px 썸네일 히스토그램과 국소 적응 임계로 컷·점프컷·플래시·디졸브·와이프를 갈라내고, 센서 노이즈·평탄 블록·중복 프레임 주기·강체 변환 게이트로 촬영·AI·3D·코드 렌더를 판정한 뒤, 가중 기하 평균과 그룹 2단 결정·하드 제약으로 읽는 자의 판단을 계측에 합치고, 19만 토큰 분석을 2천 토큰 카드에서 시작하는 5계층 VIDEO.md로 접는 영상 역설계 하네스.
+- [**Craft Anything (`storytold/craft-anything`)**](./harness/storytold-craft-anything.md) ⭐ `45.5k+`  
+  *Observation Contract Before Rebuild* — 엔진 도구 311개 중 95개만 허용하는 화이트리스트로 Clean room과 Deep을 가르고, 정규 JSON의 SHA-256을 ID로 쓰는 내용 주소 evidence 레코드에 신뢰도·권위·커버리지를 분리 기록하며, `core_evidence_browse` 페이징이 부모의 신뢰도를 물려받게 하고, 3폭(1440·768·390) 타일·SSIM 유사도와 클레임·공백 목록으로 Study→Build→Check→Ready를 닫는 순수 Rust 클린룸 재구축 하네스.
 
 ### 5. Skills & Tool Ecosystem
 - [**Anthropic Agent Skills (`anthropics/skills`)**](./skills/anthropics-skills.md) ⭐ `193k+`  
