@@ -30,7 +30,7 @@ IDE 안의 코딩 에이전트가 쓸 수 있는 확장 표면은 이미 다섯 
 저장소는 다중 플러그인 마켓플레이스이고, 루트의 `.cursor-plugin/marketplace.json`이 160개 항목을 열거한다. 각 항목은 자기 디렉터리를 `source`로 가리키고, 그 디렉터리 안의 `.cursor-plugin/plugin.json`이 실제 매니페스트다. 파일 2,384개 가운데 실행 코드는 위에 적은 60여 개뿐이고, 나머지는 매니페스트·README·CHANGELOG·로고·스킬 Markdown이다.
 
 $$
-M : \mathrm{Names} \to \mathrm{Dirs}, \qquad |\operatorname{dom}(M)| = 160, \qquad \operatorname{codom}(M) = 17_{\text{root}} \cup 143_{\text{third\_party}}
+M : \mathrm{Names} \to \mathrm{Dirs}, \qquad |\mathrm{dom}(M)| = 160, \qquad \mathrm{codom}(M) = 17_{\text{root}} \cup 143_{\text{third-party}}
 $$
 
 정합성 요구는 두 가지다. 마켓플레이스 항목의 `source` 디렉터리가 존재하고, 그 안의 매니페스트 `name`이 항목 `name`과 같아야 한다. 검증 스크립트는 이 둘만 강제한다.
@@ -158,7 +158,7 @@ $$
 `agent-compatibility`는 점수 하나로 접는다. 결정론적 스캔과 워크플로 점검을 7:3으로 섞는다.
 
 $$
-S = \operatorname{round}(0.7 S_{\text{det}} + 0.3 S_{\text{work}})
+S = \mathrm{round}(0.7 S_{\text{det}} + 0.3 S_{\text{work}})
 $$
 
 스캐너는 저장소에 포함되지 않고 npm 패키지를 실행 시점에 당겨 쓴다. 플러그인은 CLI를 묶지 않고 **계약만** 묶는다.
@@ -168,7 +168,7 @@ $$
 `pstack`은 스킬 62개를 가진 가장 큰 개발자 플러그인이고, 저장소는 그중 59개를 Claude Code용 트리 `harness/pstack/claude-code/`로 생성한다. 원본은 하나이고 배포 대상이 둘이다.
 
 $$
-\pi : S_{\text{pstack}} \to T_{\text{claude-code}}, \qquad |\operatorname{dom}(\pi)| = 62, \qquad |\operatorname{im}(\pi)| = 59
+\pi : S_{\text{pstack}} \to T_{\text{claude-code}}, \qquad |\mathrm{dom}(\pi)| = 62, \qquad |\mathrm{im}(\pi)| = 59
 $$
 
 사영은 기계적 복사가 아니다. 생성 스크립트는 각 스킬의 Markdown에서 하네스 고유 어휘를 20개 정규식으로 탐지해 집합 $K(s)$를 만들고, $K(s) \neq \varnothing$이면 그 스킬이 어댑터 문서를 먼저 읽으라는 문장을 H1 아래에 삽입한다.
