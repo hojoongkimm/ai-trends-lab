@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-55-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-56-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -19,7 +19,7 @@
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
 | [**⚡ Harness**](./harness) | 에이전트 실행 환경, 벤치마크 평가, 런타임 제어 | Agent Harness, Eval Harness, Execution Boundary | 13 |
-| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량 | Agent Skills, Tool-Use, Computer Use | 17 |
+| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량 | Agent Skills, Tool-Use, Computer Use | 18 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 3 |
 | [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론 | LLM Apps, Pretraining Reproduction, Production Reasoning | 3 |
 
@@ -114,6 +114,8 @@
   *Distribution as the Missing Layer* — SKILL.md 폴더를 프레임 SHA-256과 커밋 좌표로 고정하는 v2 잠금 파일, 79개 에이전트·64개 경로 쌍 위의 정본·링크 사영, 57개 컨테이너를 세 단계까지 걷는 발견 규칙, 154만 스킬 리더보드와 3사 감사 노출로 구성된 에이전트 스킬용 패키지 매니저.
 - [**Claude Code Setup (`anthropics/claude-plugins-official`)**](./skills/anthropics-claude-code-setup.md) ⭐ `48.6k+`  
   *Recommendation as a Static Signal Map* — 14개 경로 탐사와 의존성 정규식 하나로 코드베이스 프로파일을 만들고, 카탈로그 86항목 위의 결정 행 42개로 MCP·스킬·훅·서브에이전트·플러그인 후보를 사상하며, 범주당 1–2개라는 카디널리티 예산으로 과추천을 자르고, 진단만 수행해 시공을 다음 턴으로 넘기는 읽기 전용 설정 권고 플러그인.
+- [**Cursor Plugins (`cursor/plugins`)**](./skills/cursor-plugins.md) ⭐ `20.4k+`  
+  *Manifest as a Distribution Contract* — 160개 매니페스트가 스킬·규칙·에이전트·훅·MCP·변수의 6개 표면을 폴더 하나로 묶고, `never`를 흡수원으로 둔 클라이언트 가시성 술어와 공급자·로컬·Cursor 보관의 세 가지 MCP 보관 모드, 계획 DAG와 구조화 핸드오프만으로 결선된 병렬 클라우드 에이전트 트리, 원본 어휘를 20개 정규식으로 탐지해 어댑터 표로 지도하는 크로스 하네스 사영으로 배포를 선언으로 바꾼 공식 플러그인 마켓플레이스.
 
 ### 6. Agent Systems & Swarms
 - [**ruflo (`ruvnet/ruflo`)**](./agent/ruvnet-ruflo.md) ⭐ `81k+`  
@@ -161,7 +163,7 @@
    - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분
    - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
-   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단)
+   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단)
    - **LLM/자동화 (LLM & Automation)**: 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획)
 2. **분석 기준**:
    - 아키텍처 및 핵심 구조 요약
