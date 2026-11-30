@@ -66,11 +66,11 @@ $$
 | 조합 $C(p)$ | 플러그인 수 | 대표 |
 | :--- | ---: | :--- |
 | $\lbrace \text{mcpServers} \rbrace$ | 127 | `github`, `salesforce`, `gmail` |
-| $\lbrace \text{skills} \rbrace$ | 9 | `teaching`, `cli-for-agent`, `orchestrate` |
+| $\lbrace \text{skills} \rbrace$ | 9 | `teaching`, `cli-for-agent`, `orchestrate`, `tailscale` |
 | $\varnothing$ | 7 | `zoho-desk`, `workday`, `sap-s4hana-cloud` |
-| $\lbrace \text{mcpServers}, \text{skills} \rbrace$ | 6 | `google-docs`, `x`, `tailscale` |
+| $\lbrace \text{mcpServers}, \text{skills} \rbrace$ | 6 | `google-docs`, `x`, `x-money` |
 | $\lbrace \text{agents}, \text{skills} \rbrace$ | 4 | `agent-compatibility`, `create-plugin`, `dyl-stack`, `pstack` |
-| $\lbrace \text{agents}, \text{rules}, \text{skills} \rbrace$ | 2 | `cursor-team-kit`, `create-plugin` 계열 규칙 조합 |
+| $\lbrace \text{agents}, \text{rules}, \text{skills} \rbrace$ | 2 | `create-plugin`, `cursor-team-kit` |
 | $\lbrace \text{agents}, \text{hooks}, \text{skills} \rbrace$ | 2 | `advisor`, `continual-learning` |
 | $\lbrace \text{mcpServers}, \text{rules} \rbrace$ | 2 | `onepay`, `shopify-store` |
 | $\lbrace \text{hooks}, \text{skills} \rbrace$ | 1 | `ralph-loop` |
