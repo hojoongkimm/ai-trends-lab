@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-56-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-58-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -15,10 +15,10 @@
 | 카테고리 | 설명 | 주요 키워드 | 문서 수 |
 | :--- | :--- | :--- | :---: |
 | [**🕸️ Graph**](./graph) | 그래프 신경망(GNN), 지식 그래프, Graph RAG | Graph Neural Networks, PyG, GraphRAG, Knowledge Graph | 5 |
-| [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 서빙 인프라 | SAM 2, vLLM, Visual Foundation, Serving Systems | 2 |
+| [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 서빙 인프라 | SAM 2, vLLM, Video DeltaNet, Memory Planning | 3 |
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
-| [**⚡ Harness**](./harness) | 에이전트 실행 환경, 벤치마크 평가, 런타임 제어 | Agent Harness, Eval Harness, Execution Boundary | 13 |
+| [**⚡ Harness**](./harness) | 에이전트 실행 환경, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, SDD Toolkit, Eval Harness, Execution Boundary | 14 |
 | [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량 | Agent Skills, Tool-Use, Computer Use | 18 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 3 |
 | [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론 | LLM Apps, Pretraining Reproduction, Production Reasoning | 3 |
@@ -44,6 +44,8 @@
   *Visual Foundation for Images & Videos* — Meta FAIR의 실시간 비디오 및 이미지 객체 분할/추적 비주얼 파운데이션 모델.
 - [**vLLM (`vllm-project/vllm`)**](./deep-learning/vllm-project-vllm.md) ⭐ `47k+`  
   *High-Throughput Serving Engine* — PagedAttention과 지속적 배치 처리로 GPU 메모리 낭비를 없앤 고성능 추론 엔진.
+- [**FreeVideo (`FlashML-org/FreeVideo`)**](./deep-learning/FlashML-org-FreeVideo.md) ⭐ `5.6k+` (Apache-2.0, VDN-H3)  
+  *Placement as a Per-Request Solve* — 50개 트랜스포머 블록을 VRAM·핀 RAM·디스크 3층에 요청마다 다시 배치하고, 432.5 MB 블록과 측정된 활성값 표로 상주 수를 `min(44, ⌊(B−A)/w⌋)`로 자르며, RAM이 요구하는 만큼만 올리는 이중 용량 규칙·14 GiB 전송 슬롯·5백엔드 어텐션 프로브·H16 회전 W8A8 int8·8+3 2패스와 게이트 캐시로 8 GB VRAM에서 768p 영상을 만드는 적응형 실행기.
 
 ### 3. Machine Learning (Tabular & Data-Centric)
 - [**TabM (`yandex-research/tabm`)**](./machine-learning/yandex-research-tabm.md) ⭐ `1.1k+` (ICLR 2025)  
@@ -54,6 +56,8 @@
 ### 4. Harness & Execution Runtime
 - [**ECC (`affaan-m/ECC`)**](./harness/affaan-m-ECC.md) ⭐ `306k+`  
   *Harness Operating System* — 72개 에이전트·327개 스킬·98개 커맨드 위에 7단계 엔지니어링 루프를 런타임으로 얹고, 훅으로 100% 관측한 스코프 instinct를 0.3–0.9 신뢰도로 승격하며, 102개 규칙 AgentShield로 자기 구성을 감사하는 하네스 운영체제.
+- [**Spec Kit (`github/spec-kit`)**](./harness/github-spec-kit.md) ⭐ `153.3k+` (MIT)  
+  *Process as an Artifact Contract* — 9개 SDD 명령이 `spec.md`→`plan.md`→`tasks.md`→코드를 단방향으로 잇고, `converge`가 의도 인벤토리를 다시 열거해 결손만 append-only로 덧붙이며, 프로젝트·프리셋·확장·코어 4계층 아티팩트 해석과 `replace`·`append`·`wrap` 합성 위에 42개 코딩 에이전트·14종 워크플로 스텝·24개 훅·6개 런타임 이벤트·공식/커뮤니티 6종 카탈로그를 얹은 깃허브 공식 프로세스 툴킷.
 - [**CLI-Anything (`HKUDS/CLI-Anything`)**](./harness/HKUDS-CLI-Anything.md) ⭐ `59.7k+` (arXiv:2606.03854)  
   *Agent-Native GUI Lift* — 6튜플 계약 $H=(S,C,I,R,V,D)$와 7단계 SOP로 GUI 소프트웨어를 상태 있는 CLI로 리프팅하고, 실제 바이너리에 렌더를 위임한 4계층 검증(매직바이트·픽셀·RMS)과 미리보기 번들 프로토콜, 69개 하네스를 CLI-Hub으로 유통하는 에이전트 네이티브 인터페이스 생성기.
 - [**learn-claude-code (`shareAI-lab/learn-claude-code`)**](./harness/shareAI-lab-learn-claude-code.md) ⭐ `80k+`  
@@ -161,9 +165,9 @@
 
 1. **탐색 범위 (Coverage)**:
    - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분
-   - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진
+   - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
-   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단)
+   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스)
    - **LLM/자동화 (LLM & Automation)**: 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획)
 2. **분석 기준**:
    - 아키텍처 및 핵심 구조 요약
