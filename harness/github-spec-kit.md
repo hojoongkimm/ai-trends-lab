@@ -80,8 +80,10 @@ $$
 추적성은 식별자로 고정된다. 사양은 기능 요구 `FR-###`, 성공 기준 `SC-###`, 사용자 스토리 `US#/AC#`, 과업은 `T###`를 쓴다. `converge`는 이 식별자 집합을 의도 인벤토리로 만들고, 코드의 현재 상태를 그 인벤토리에 대조해 결손만 보고한다.
 
 $$
-\mathcal{I} = \lbrace \text{FR-###} \rbrace \cup \lbrace \text{SC-###} \rbrace \cup \lbrace \text{US#/AC#} \rbrace \cup \lbrace \text{plan decision} \rbrace \cup \lbrace \text{constitution MUST} \rbrace
+\mathcal{I} = \lbrace \text{FR} \rbrace \cup \lbrace \text{SC} \rbrace \cup \lbrace \text{US/AC} \rbrace \cup \lbrace \text{plan decision} \rbrace \cup \lbrace \text{constitution MUST} \rbrace
 $$
+
+각 원소는 세 자리 번호를 단다(FR-001, SC-002, US1/AC2 등).
 
 결손 집합 $F$의 갭 타입은 네 가지다. `missing`(없음), `partial`(일부만 충족), `contradicts`(의도에 배치), `unrequested`(의도 밖의 추가). 심각도는 `CRITICAL`·`HIGH`·`MEDIUM`·`LOW`의 전순서이고, 헌법 MUST 위반과 P1 스토리 차단이 `CRITICAL`이다. `converge`의 판정은 이 집합의 공집합 여부다.
 
