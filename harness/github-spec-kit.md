@@ -120,7 +120,7 @@ $$
 
 확장이 개입하는 지점은 두 종류다. **훅**은 Spec Kit 명령의 앞뒤에 붙고, **런타임 이벤트**는 코딩 에이전트의 생명주기에 붙는다.
 
-코어 훅 이벤트는 9개 명령 × 2 = 18개다(`before_specify` … `after_converge`). 번들 `bug` 확장이 설치되면 6개가 더 붙어(`before_bug_assess`, `after_bug_test` 등) 총 24개가 된다. 등록은 `.specify/extensions.yml`의 `hooks` 아래에 이벤트별 목록으로 저장되고, 각 항목은 `enabled`(기본 참), `optional`, `priority`, `prompt`, 선택적 `condition`을 갖는다.
+코어 훅 이벤트는 9개 명령 × 2 = 18개다(`before_specify` … `after_converge`). `bug` 확장(번들 `bugfix`가 확장 1.0.2와 워크플로 1.0.1을 함께 설치한다)이 들어오면 6개가 더 붙어(`before_bug_assess`, `after_bug_test` 등) 총 24개가 된다. 등록은 `.specify/extensions.yml`의 `hooks` 아래에 이벤트별 목록으로 저장되고, 각 항목은 `enabled`(기본 참), `optional`, `priority`, `prompt`, 선택적 `condition`을 갖는다.
 
 조건 평가 주체가 분리되어 있는 점이 특이하다. 명령 템플릿은 `condition` 표현식을 **해석하지 않는다**. 조건이 비어 있지 않으면 그 훅을 건너뛰고, 평가는 `HookExecutor` 구현에 맡긴다. 템플릿이 임의의 조건식을 자기 방식으로 읽으면 실행기와 판정이 갈라지므로, 판단을 한 곳으로 모은 것이다. 필수 훅(`optional: false`)은 안내 블록을 출력하는 것만으로 끝나지 않고 실제로 호출해 결과를 기다려야 한다는 지시가 본문에 명시된다.
 
