@@ -50,10 +50,10 @@ $$
 
 ### B. 매니페스트 사영: 하나의 정본, 여섯 벌의 버전
 
-코어 매니페스트는 `$schema`를 `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`으로 선언한다. 그 규격의 최상위 필드는 닫힌 집합 10개이고, 필수는 `$schema`와 `name` 둘뿐이다.
+코어 매니페스트는 `$schema`를 `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`으로 선언한다. 그 규격의 최상위 필드는 `$schema`를 포함한 닫힌 집합 열 개이고, 필수는 `$schema`와 `name` 둘뿐이다. 나머지 아홉 키는 다음과 같다.
 
 $$
-K_{\text{core}} = \lbrace \text{\$schema}, \text{name}, \text{version}, \text{description}, \text{author}, \text{homepage}, \text{repository}, \text{license}, \text{keywords}, \text{extensions} \rbrace
+K_{\text{core}} = \lbrace \text{name}, \text{version}, \text{description}, \text{author}, \text{homepage}, \text{repository}, \text{license}, \text{keywords}, \text{extensions} \rbrace, \qquad |K_{\text{core}}| = 9
 $$
 
 이 저장소의 코어는 10개를 모두 채우고, 클라이언트 전용 데이터는 `extensions."com.openai"` 한 키로 밀어 넣는다. 그 안에는 인터페이스 문구(카테고리 `Productivity`, 브랜드 색 `#6C31E3`), 심사용 프롬프트 7개, `requires_local_executor: true`, 그리고 `publication.countries = []`가 들어 있다. 코어가 닫힌 스키마인 대신 확장 네임스페이스가 열려 있는 구조이므로, 새 클라이언트가 생겨도 정본의 키 집합은 늘지 않는다.
