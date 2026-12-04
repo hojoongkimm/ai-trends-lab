@@ -82,6 +82,8 @@
   *Evidence Before Verdict* — 96px 썸네일 히스토그램과 국소 적응 임계로 컷·점프컷·플래시·디졸브·와이프를 갈라내고, 센서 노이즈·평탄 블록·중복 프레임 주기·강체 변환 게이트로 촬영·AI·3D·코드 렌더를 판정한 뒤, 가중 기하 평균과 그룹 2단 결정·하드 제약으로 읽는 자의 판단을 계측에 합치고, 19만 토큰 분석을 2천 토큰 카드에서 시작하는 5계층 VIDEO.md로 접는 영상 역설계 하네스.
 - [**Craft Anything (`storytold/craft-anything`)**](./harness/storytold-craft-anything.md) ⭐ `45.5k+`  
   *Observation Contract Before Rebuild* — 엔진 도구 311개 중 95개만 허용하는 화이트리스트로 Clean room과 Deep을 가르고, 정규 JSON의 SHA-256을 ID로 쓰는 내용 주소 evidence 레코드에 신뢰도·권위·커버리지를 분리 기록하며, `core_evidence_browse` 페이징이 부모의 신뢰도를 물려받게 하고, 3폭(1440·768·390) 타일·SSIM 유사도와 클레임·공백 목록으로 Study→Build→Check→Ready를 닫는 순수 Rust 클린룸 재구축 하네스.
+- [**T3 Code (`pingdotgg/t3code`)**](./harness/pingdotgg-t3code.md) ⭐ `88.7k+` (MIT, nightly)  
+  *The Control Plane That Owns Nothing* — 프로바이더 11종을 능력 계약 뒤에 두고, 결정 단계에서 I/O 없이 사건을 정한 뒤 사건·투영·영수증·아웃박스를 한 트랜잭션에 커밋하며 부작용은 커밋 뒤 워커가 내고(승인은 완료가 아님), 권한 4모드의 아래쪽 교집합(`T3-Mode-Limit`), DPoP로 묶인 부트스트랩과 데이터 경로 밖 릴레이, 콜드 오픈 7,000바이트·유휴 재개 200바이트의 전송 예산으로 데스크톱에서 시작한 스레드를 폰에서 승인·조향하는 원격 제어 평면.
 
 ### 5. Skills & Tool Ecosystem
 - [**Anthropic Agent Skills (`anthropics/skills`)**](./skills/anthropics-skills.md) ⭐ `193k+`  
@@ -146,8 +148,6 @@
   *Supervision over Unmodified CLIs* — 13개 코딩 CLI를 tmux 창 하나씩으로 띄워 재구현 없이 그대로 쓰고, pyte 합성 화면의 두 에지(상승·정착 0.2초)로 상태를 판정하며, bracketed paste 인박스에 출력 세대 카운터 기반 제출 확인(8초·2회 복구)과 대화상자 거부 우선 규칙을 걸고, 역할 기반 도구 감쇠와 위임 상한으로 자식 권한을 제한하는 AWS 멀티에이전트 오케스트레이터.
 - [**AgentScope (`agentscope-ai/agentscope`)**](./agent/agentscope-ai-agentscope.md) ⭐ `36.9k+` (Apache-2.0, v2.0)  
   *Harness Contract Around a ReAct Kernel* — 도구가 선언한 동시 안전·읽기 전용 속성으로 툴 배치를 구성하고(동시 이득 상한 k), 주입·압축·오프로드 3층 컨텍스트 예산과 5모드 권한 격자(BYPASS·DONT_ASK를 ASK의 두 상수 사상으로), HITL을 도구 호출 상태와 재개 이벤트로, 검증자 게이트 SOP(시도 3회)와 지도자 전용 정보 흐름의 팀 파이프라인, 28타입 이벤트 스트림, 툴 실행을 샌드박스로 분리한 워크스페이스 8백엔드와 91경로 멀티테넌트 서비스로 장기 과제를 받치는 알리바바 통의랩의 에이전트 하네스.
-- [**T3 Code (`pingdotgg/t3code`)**](./harness/pingdotgg-t3code.md) ⭐ `88.7k+` (MIT, nightly)  
-  *The Control Plane That Owns Nothing* — 프로바이더 11종을 능력 계약 뒤에 두고, 결정 단계에서 I/O 없이 사건을 정한 뒤 사건·투영·영수증·아웃박스를 한 트랜잭션에 커밋하며 부작용은 커밋 뒤 워커가 내고(승인은 완료가 아님), 권한 4모드의 아래쪽 교집합(`T3-Mode-Limit`), DPoP로 묶인 부트스트랩과 데이터 경로 밖 릴레이, 콜드 오픈 7,000바이트·유휴 재개 200바이트의 전송 예산으로 데스크톱에서 시작한 스레드를 폰에서 승인·조향하는 원격 제어 평면.
 
 ### 7. Automation & Scalability
 - [**OpenHuman (`tinyhumansai/openhuman`)**](./automation/tinyhumansai-openhuman.md) ⭐ `42k+`  
