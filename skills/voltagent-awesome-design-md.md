@@ -3,7 +3,7 @@
 - **Repository**: [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md)
 - **Stars**: ⭐ 133,544 (forks 14,655, watchers 487, created 2026-03-31, last push 2026-12-02, 열린 이슈 303). 누적 커밋 71개, 기여자 4명, 릴리스·태그 0개. 추적 파일 223개이고 그중 134개가 `design-md/<brand>/DESIGN.md`다.
 - **Category**: `Skills` / Design-System Specification Corpus for Coding Agents
-- **License / Runtime**: 저장소는 MIT이지만 각 `DESIGN.md` 앞부분은 `getdesign.md License`와 "third-party analysis, not affiliated"를 명시한다. 실행 코드는 없고, 파일을 프로젝트 루트에 복사해 쓰는 정적 코퍼스다.
+- **License / Runtime**: 저장소는 MIT이지만 Pro 50개 파일의 앞부분은 `getdesign.md License`와 "third-party analysis, not affiliated"를 명시한다. 실행 코드는 없고, 파일을 프로젝트 루트에 복사해 쓰는 정적 코퍼스다.
 - **Key Themes**: 값은 YAML 토큰으로, 판단은 산문으로 나눈 두 층, `{colors.primary}` 같은 경로 참조로 이어진 토큰 그래프, 브랜드별 8–11절 문서, Stitch DESIGN.md 9절 형식과의 혼재, 복사·붙여넣기 유통, 기계 검증 없는 지식 데이터셋
 
 ---
