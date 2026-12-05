@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-62-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-65-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -18,10 +18,10 @@
 | [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 서빙 인프라 | SAM 2, vLLM, Video DeltaNet, Memory Planning | 3 |
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
-| [**⚡ Harness**](./harness) | 에이전트 실행 환경, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, SDD Toolkit, Eval Harness, Execution Boundary | 15 |
-| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량 | Agent Skills, Tool-Use, Computer Use | 20 |
+| [**⚡ Harness**](./harness) | 에이전트 실행 환경, 구독형 CLI 함대 운영, 워크트리 격리, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, Fleet Runtime, Worktree Isolation, SDD Toolkit, Eval Harness, Execution Boundary | 16 |
+| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약 | Agent Skills, Tool-Use, Computer Use, DESIGN.md | 21 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 4 |
-| [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론 | LLM Apps, Pretraining Reproduction, Production Reasoning | 3 |
+| [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론, 기계 검증 수학 | LLM Apps, Pretraining Reproduction, Production Reasoning, Lean 4, Formal Math | 4 |
 
 ---
 
@@ -84,6 +84,8 @@
   *Observation Contract Before Rebuild* — 엔진 도구 311개 중 95개만 허용하는 화이트리스트로 Clean room과 Deep을 가르고, 정규 JSON의 SHA-256을 ID로 쓰는 내용 주소 evidence 레코드에 신뢰도·권위·커버리지를 분리 기록하며, `core_evidence_browse` 페이징이 부모의 신뢰도를 물려받게 하고, 3폭(1440·768·390) 타일·SSIM 유사도와 클레임·공백 목록으로 Study→Build→Check→Ready를 닫는 순수 Rust 클린룸 재구축 하네스.
 - [**T3 Code (`pingdotgg/t3code`)**](./harness/pingdotgg-t3code.md) ⭐ `88.7k+` (MIT, nightly)  
   *The Control Plane That Owns Nothing* — 프로바이더 11종을 능력 계약 뒤에 두고, 결정 단계에서 I/O 없이 사건을 정한 뒤 사건·투영·영수증·아웃박스를 한 트랜잭션에 커밋하며 부작용은 커밋 뒤 워커가 내고(승인은 완료가 아님), 권한 4모드의 아래쪽 교집합(`T3-Mode-Limit`), DPoP로 묶인 부트스트랩과 데이터 경로 밖 릴레이, 콜드 오픈 7,000바이트·유휴 재개 200바이트의 전송 예산으로 데스크톱에서 시작한 스레드를 폰에서 승인·조향하는 원격 제어 평면.
+- [**Orca (`stablyai/orca`)**](./harness/stablyai-orca.md) ⭐ `156.6k+` (MIT, v1.4.290)  
+  *The Fleet as a Worktree Namespace* — 34개 CLI 에이전트를 사용자의 구독 그대로 워크트리마다 격리해 띄우고, Run·Task·Dispatch로 완료 권한을 활성 디스패치에 묶으며, settled·ended·destroyed를 분리해 종료의 증거를 요구하고, 준비 상태를 증명하지 못한 호스트를 배치에서 거부하는 실행 평면.
 
 ### 5. Skills & Tool Ecosystem
 - [**Anthropic Agent Skills (`anthropics/skills`)**](./skills/anthropics-skills.md) ⭐ `193k+`  
@@ -126,6 +128,8 @@
   *Format Knowledge as a Skill Payload* — 7개 스킬이 옵시디언 Flavored Markdown·Bases·JSON Canvas의 지역 어휘와 CLI·헤드리스 런타임 계약(종료 코드가 성공 신호가 아님)을 담고, 하나의 Agent Plugins 1.0.0 매니페스트가 Claude·ChatGPT·Cursor·Antigravity·Grok Bot·Gemini 등 11개 제품용 여섯 벌 버전 매니페스트로 사영되며, `bump.sh` 버전 전파와 릴리스 자산 정확히 1개 규칙으로 배포를 닫는 벤더 공식 형식 지식 스킬 팩.
 - [**Impeccable (`pbakaus/impeccable`)**](./skills/pbakaus-impeccable.md) ⭐ `121.7k+` (Apache-2.0, npm 4.13.1)  
   *Slop as a Measurable Predicate* — 62개 결정론 규칙(슬롭 31·품질 31)을 정규식·정적 HTML 캐스케이드·CDP 브라우저 3엔진에 사영하고, WCAG 대비 4.5:1(큰 글자 3:1)과 문턱 바로 아래 구간(4.2–4.5·2.8–3.0)의 advisory 강등, 종료 코드 0/1/2와 SARIF 2.1.0, 24개 명령과 45개 플레이북, 차단 대신 `additionalContext`를 덧대는 훅을 Rust 엔진(591파일 375,521줄)으로 20개 하네스에 설치하는 디자인 스킬.
+- [**awesome-design-md (`VoltAgent/awesome-design-md`)**](./skills/voltagent-awesome-design-md.md) ⭐ `133.5k+` (MIT)  
+  *Design as a Portable Text Contract* — 브랜드 134개의 `DESIGN.md`에 10,834개 토큰(색 2,835·타입 2,008·컴포넌트 4,044·반경 856·간격 1,091)과 14,959개 경로 참조를 담아, 값은 YAML로 판단은 산문으로 나눠 코딩 에이전트에 붙여 넣는 디자인 지식 코퍼스.
 
 ### 6. Agent Systems & Swarms
 - [**ruflo (`ruvnet/ruflo`)**](./agent/ruvnet-ruflo.md) ⭐ `81k+`  
@@ -166,6 +170,8 @@
   *2-Hour 64M LLM from Zero* — 설정에서 파라미터를 다시 계산해 검증하는 63.9M dense/MoE 구조(Qwen3 계열 정렬)와, 사전학습→SFT→LoRA→DPO→PPO/GRPO/CISPO→도구 호출 에이전트 RL→증류까지 단계별 시간·비용을 공개한 재현 스택.
 - [**AutoClip (`zhouxiaoka/autoclip`)**](./llm/zhouxiaoka-autoclip.md) ⭐ `12.3k+`  
   *Selection as the Bottleneck* — 5,000자 블록 단위로 개요·타임라인·점수·제목을 뽑고 문턱 0.7에 fallback 보충과 상한 절단을 두며, 문장·정지 기반 경계 정련(전진 25초·모델 확장 60초 상한)과 숏 단위 얼굴·입모양 구도(crop 대 fit), 8개 플랫폼 선언 테이블과 단계별 실측 비용(1시간 43분 → 7.5분·0.09위안)을 공개한 로컬 우선 클리핑 앱.
+- [**formal-math (`anthropics/formal-math`)**](./llm/anthropics-formal-math.md) ⭐ `1.9k+` (Apache-2.0)  
+  *The Statement Is the Trusted Surface* — 논문 6편을 Lean 4로 옮겨 `Challenge`(신뢰 명제)와 `Solution`(미신뢰 증명)을 분리하고, 555개 명제를 Comparator·lean4export·독립 커널 nanoda·landrun으로 재검증하며, 허용 공리를 propext·Classical.choice·Quot.sound로 닫은 기계 검증 수학 산출물.
 
 ---
 
@@ -175,8 +181,8 @@
    - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분
    - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
-   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산)
-   - **LLM/자동화 (LLM & Automation)**: 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획), HTML/타임라인 선언을 정수 프레임 시계로 렌더하는 결정론적 영상 파이프라인(린트 계약·카탈로그·분산 청크 렌더)
+   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산), 구독 기반 CLI 에이전트 함대 운영(워크트리 격리·디스패치 완료 권한·3단 종료 증거·원격 실행 평면·배치 증명), 브랜드 디자인 시스템의 텍스트 계약화(토큰 그래프·산문 규칙·에이전트용 DESIGN.md 코퍼스)
+   - **LLM/자동화 (LLM & Automation)**: 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획), HTML/타임라인 선언을 정수 프레임 시계로 렌더하는 결정론적 영상 파이프라인(린트 계약·카탈로그·분산 청크 렌더), 기계 검증 수학(Lean 4 명제 표면·독립 커널 재검증·허용 공리 감사·AI 작성 증명)
 2. **분석 기준**:
    - 아키텍처 및 핵심 구조 요약
    - 기존 모델/도구 대비 차별점 및 벤치마크 SOTA 성과
