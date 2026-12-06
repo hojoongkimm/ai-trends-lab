@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-65-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-66-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -14,7 +14,7 @@
 
 | 카테고리 | 설명 | 주요 키워드 | 문서 수 |
 | :--- | :--- | :--- | :---: |
-| [**🕸️ Graph**](./graph) | 그래프 신경망(GNN), 지식 그래프, Graph RAG | Graph Neural Networks, PyG, GraphRAG, Knowledge Graph | 5 |
+| [**🕸️ Graph**](./graph) | 그래프 신경망(GNN), 지식 그래프, Graph RAG, 시맨틱 계층·온톨로지 | Graph Neural Networks, PyG, GraphRAG, Knowledge Graph, Semantic Layer, Ontology | 6 |
 | [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 서빙 인프라 | SAM 2, vLLM, Video DeltaNet, Memory Planning | 3 |
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
@@ -38,6 +38,8 @@
   *Hierarchical Community Graph RAG* — Leiden 커뮤니티 탐지와 LLM 요약을 결합한 마이크로소프트의 글로벌 지식 그래프 검색 시스템.
 - [**PyTorch Geometric (`pyg-team/pytorch_geometric`)**](./graph/pyg-pytorch_geometric.md) ⭐ `24k+`  
   *Premier GNN Library* — GCN, GAT, GraphSAGE 및 OGB 벤치마크를 완벽 지원하는 딥러닝 그래프 라이브러리의 표준.
+- [**Auto Ontology (`NVIDIA/auto-ontology`)**](./graph/nvidia-auto-ontology.md) ⭐ `19.4k+` (Apache-2.0, v1.4.0)  
+  *Ontology as a Compiled Contract* — 스키마·쿼리 이력에서 용어·열 사상·지표 SQL·의미 외래키를 2패스로 컴파일하고, 추론 조인을 오름차순 서로 다른 값의 포함 비율(0.9 이상)과 실제 조인 프로브로 확인하며, ReAct 에이전트의 이름 검사·팬아웃·빈 결과·수치 근거 검사를 결정론으로 붙여 BEAVER Setting 0 14.1과 BIRD-Interact Stress 41.95를 기록한 엔터프라이즈 의미 계층.
 
 ### 2. Deep Learning & Foundation Models
 - [**Segment Anything Model 2 (`facebookresearch/sam2`)**](./deep-learning/facebookresearch-sam2.md) ⭐ `20k+`  
@@ -178,7 +180,7 @@
 ## 📌 Curation & Tracking Policy
 
 1. **탐색 범위 (Coverage)**:
-   - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분
+   - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분, 스키마 의미 계층과 온톨로지 컴파일(용어·열 사상·지표 SQL·값 검증 조인·답 가능성 등급)
    - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
    - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산), 구독 기반 CLI 에이전트 함대 운영(워크트리 격리·디스패치 완료 권한·3단 종료 증거·원격 실행 평면·배치 증명), 브랜드 디자인 시스템의 텍스트 계약화(토큰 그래프·산문 규칙·에이전트용 DESIGN.md 코퍼스)
