@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-66-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-67-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -19,7 +19,7 @@
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
 | [**⚡ Harness**](./harness) | 에이전트 실행 환경, 구독형 CLI 함대 운영, 워크트리 격리, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, Fleet Runtime, Worktree Isolation, SDD Toolkit, Eval Harness, Execution Boundary | 16 |
-| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약 | Agent Skills, Tool-Use, Computer Use, DESIGN.md | 21 |
+| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약 | Agent Skills, Tool-Use, Computer Use, DESIGN.md | 22 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 4 |
 | [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론, 기계 검증 수학 | LLM Apps, Pretraining Reproduction, Production Reasoning, Lean 4, Formal Math | 4 |
 
@@ -132,6 +132,8 @@
   *Slop as a Measurable Predicate* — 62개 결정론 규칙(슬롭 31·품질 31)을 정규식·정적 HTML 캐스케이드·CDP 브라우저 3엔진에 사영하고, WCAG 대비 4.5:1(큰 글자 3:1)과 문턱 바로 아래 구간(4.2–4.5·2.8–3.0)의 advisory 강등, 종료 코드 0/1/2와 SARIF 2.1.0, 24개 명령과 45개 플레이북, 차단 대신 `additionalContext`를 덧대는 훅을 Rust 엔진(591파일 375,521줄)으로 20개 하네스에 설치하는 디자인 스킬.
 - [**awesome-design-md (`VoltAgent/awesome-design-md`)**](./skills/voltagent-awesome-design-md.md) ⭐ `133.5k+` (MIT)  
   *Design as a Portable Text Contract* — 브랜드 134개의 `DESIGN.md`에 10,834개 토큰(색 2,835·타입 2,008·컴포넌트 4,044·반경 856·간격 1,091)과 14,959개 경로 참조를 담아, 값은 YAML로 판단은 산문으로 나눠 코딩 에이전트에 붙여 넣는 디자인 지식 코퍼스.
+- [**Archify (`tt-a1i/archify`)**](./skills/tt-a1i-archify.md) ⭐ `105.8k+` (Apache-2.0, v3.3.5)  
+  *Delivery as a Transaction* — 열 개 다이어그램 타입을 `additionalProperties: false` 스키마로 닫아 렌더 전에 거절하고, 단일 SVG·유한 좌표·직교 경로·라벨 여유 4px·진짜 교차 0·복도 공유 0·경계 변 주행 0·경로 리듬(꺾임 2·늘어남 1.35·구간 16px)·범례 관통 0의 아홉 정적 검사와 viewBox 투영 텍스트 6px 부등식을 쇼케이스 프로파일에서 오류로 승격하며, 1440×900–2048×1320 네 뷰포트·라이트/다크 테마·READ/Still 상태를 실제 Chrome으로 측정한 바이트 결속 영수증과 디렉터리 잠금·대기 저널·쌍 커밋·last-good 보존으로 출력 하나를 트랜잭션처럼 다루는 에이전트 다이어그램 스킬.
 
 ### 6. Agent Systems & Swarms
 - [**ruflo (`ruvnet/ruflo`)**](./agent/ruvnet-ruflo.md) ⭐ `81k+`  
