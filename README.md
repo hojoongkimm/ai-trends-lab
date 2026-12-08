@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-67-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-68-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -19,7 +19,7 @@
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
 | [**⚡ Harness**](./harness) | 에이전트 실행 환경, 구독형 CLI 함대 운영, 워크트리 격리, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, Fleet Runtime, Worktree Isolation, SDD Toolkit, Eval Harness, Execution Boundary | 16 |
-| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약 | Agent Skills, Tool-Use, Computer Use, DESIGN.md | 22 |
+| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약 | Agent Skills, Tool-Use, Computer Use, DESIGN.md | 23 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 4 |
 | [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론, 기계 검증 수학 | LLM Apps, Pretraining Reproduction, Production Reasoning, Lean 4, Formal Math | 4 |
 
@@ -134,6 +134,8 @@
   *Design as a Portable Text Contract* — 브랜드 134개의 `DESIGN.md`에 10,834개 토큰(색 2,835·타입 2,008·컴포넌트 4,044·반경 856·간격 1,091)과 14,959개 경로 참조를 담아, 값은 YAML로 판단은 산문으로 나눠 코딩 에이전트에 붙여 넣는 디자인 지식 코퍼스.
 - [**Archify (`tt-a1i/archify`)**](./skills/tt-a1i-archify.md) ⭐ `105.8k+` (Apache-2.0, v3.3.5)  
   *Delivery as a Transaction* — 열 개 다이어그램 타입을 `additionalProperties: false` 스키마로 닫아 렌더 전에 거절하고, 단일 SVG·유한 좌표·직교 경로·라벨 여유 4px·진짜 교차 0·복도 공유 0·경계 변 주행 0·경로 리듬(꺾임 2·늘어남 1.35·구간 16px)·범례 관통 0의 아홉 정적 검사와 viewBox 투영 텍스트 6px 부등식을 쇼케이스 프로파일에서 오류로 승격하며, 1440×900–2048×1320 네 뷰포트·라이트/다크 테마·READ/Still 상태를 실제 Chrome으로 측정한 바이트 결속 영수증과 디렉터리 잠금·대기 저널·쌍 커밋·last-good 보존으로 출력 하나를 트랜잭션처럼 다루는 에이전트 다이어그램 스킬.
+- [**Scientific Agent Skills (`K-Dense-AI/scientific-agent-skills`)**](./skills/K-Dense-AI-scientific-agent-skills.md) ⭐ `59.9k+` (MIT, v2.72.0)  
+  *Procedure as the Unit of Knowledge* — 177개 과학 스킬을 6필드 닫힌 머리말과 `SKILL.md`+3계층 디렉터리 계약으로 묶고, 상주 설명문 7.1%·중앙값 워크플로 23.9%로 3층 점진 공개 비용을 실측하며, 어휘 코사인 최근접 0.129와 포인터 12.3배 농축으로 설명문 라우팅을 측정하고, `database-lookup` 한 스킬에 80개 DB 검색 계약(자격 57·등록 18·제한 3)을 모으며, 스크립트를 내는 121개 전부에 테스트 스위트를 붙이고(인터프리터 4종·표준 라이브러리 전용 39·설치 불가 16), 주간 LLM 보안 스캔(177개·472건·오탐 분류표)과 109개 릴리스 태그 고정을 함께 운영하면서 과제 수준 평가가 없음을 논문에 명시한 과학 절차 지식 코퍼스.
 
 ### 6. Agent Systems & Swarms
 - [**ruflo (`ruvnet/ruflo`)**](./agent/ruvnet-ruflo.md) ⭐ `81k+`  
