@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-68-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-70-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -17,11 +17,11 @@
 | [**🕸️ Graph**](./graph) | 그래프 신경망(GNN), 지식 그래프, Graph RAG, 시맨틱 계층·온톨로지 | Graph Neural Networks, PyG, GraphRAG, Knowledge Graph, Semantic Layer, Ontology | 6 |
 | [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 서빙 인프라 | SAM 2, vLLM, Video DeltaNet, Memory Planning | 3 |
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
-| [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층 | Autonomous Agent, Swarms, Retrieval Infrastructure | 10 |
+| [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층, 장기 기억 아키텍처 | Autonomous Agent, Swarms, Retrieval Infrastructure, Agent Memory, Long-Term Memory | 11 |
 | [**⚡ Harness**](./harness) | 에이전트 실행 환경, 구독형 CLI 함대 운영, 워크트리 격리, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, Fleet Runtime, Worktree Isolation, SDD Toolkit, Eval Harness, Execution Boundary | 16 |
 | [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약 | Agent Skills, Tool-Use, Computer Use, DESIGN.md | 23 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션 | Headless Agent, VPS Deployment, Scalable Loops | 4 |
-| [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론, 기계 검증 수학 | LLM Apps, Pretraining Reproduction, Production Reasoning, Lean 4, Formal Math | 4 |
+| [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론, 기계 검증 수학, 생성 UI 언어 | LLM Apps, Pretraining Reproduction, Production Reasoning, Lean 4, Formal Math, Generative UI, Streaming DSL | 5 |
 
 ---
 
@@ -156,6 +156,8 @@
   *Model–Harness Co-design for a Local Agent* — 24,576 expert 중 토큰당 10개만 만지는 125B 모델을 12 GB 카드에 올리도록 VRAM expert 캐시·pinned RAM·SSD n-gram 표로 배치하고, MTP 드래프트로 토큰 동일성을 유지한 채 1.6–1.8배를 얻으며, 야간 위키 편집 검사와 배달 결과로 재작성되는 규칙 목록, 단일 모델 우선순위 스케줄러를 갖춘 로컬 퍼스널 에이전트.
 - [**CLI Agent Orchestrator (`awslabs/cli-agent-orchestrator`)**](./agent/awslabs-cli-agent-orchestrator.md) ⭐ `1.6k+`  
   *Supervision over Unmodified CLIs* — 13개 코딩 CLI를 tmux 창 하나씩으로 띄워 재구현 없이 그대로 쓰고, pyte 합성 화면의 두 에지(상승·정착 0.2초)로 상태를 판정하며, bracketed paste 인박스에 출력 세대 카운터 기반 제출 확인(8초·2회 복구)과 대화상자 거부 우선 규칙을 걸고, 역할 기반 도구 감쇠와 위임 상한으로 자식 권한을 제한하는 AWS 멀티에이전트 오케스트레이터.
+- [**Hindsight (`hindsightai/hindsight`)**](./agent/hindsightai-hindsight.md) ⭐ `69.9k+` (MIT, v1.3.2, arXiv:2512.12818)  
+  *Evidence and Belief Kept Apart* — 세계 사실·경험·관측을 별도 네트워크로 나누고, 서술형 사실 추출에 시간 구간 정규화와 문자열·동시출현·시간 근접 엔티티 해소를 붙이며, 시간·의미·엔티티·인과 네 간선 위에서 의미·BM25·그래프 확산 활성화·시간 네 갈래를 병렬 실행해 RRF(k=60)와 교차 인코더, 최신성·시간 근접·증명 횟수 곱셈 부스트(최대 +27%)로 합치고, 상위 300 후보를 토큰 예산(기본 4,096)으로 절단하며, 배경 통합이 증명 횟수를 가진 관측을 만들고, 판단만 0.8B 결정 모델에 넘겨 통합 LLM 호출 40%·페이지 갱신 입력 토큰 70%를 줄이는 기억 DB(같은 20B 백본에서 LongMemEval-S 39.0% → 83.6%, OSS-120B 89.0%, Gemini-3 91.4%).
 - [**AgentScope (`agentscope-ai/agentscope`)**](./agent/agentscope-ai-agentscope.md) ⭐ `36.9k+` (Apache-2.0, v2.0)  
   *Harness Contract Around a ReAct Kernel* — 도구가 선언한 동시 안전·읽기 전용 속성으로 툴 배치를 구성하고(동시 이득 상한 k), 주입·압축·오프로드 3층 컨텍스트 예산과 5모드 권한 격자(BYPASS·DONT_ASK를 ASK의 두 상수 사상으로), HITL을 도구 호출 상태와 재개 이벤트로, 검증자 게이트 SOP(시도 3회)와 지도자 전용 정보 흐름의 팀 파이프라인, 28타입 이벤트 스트림, 툴 실행을 샌드박스로 분리한 워크스페이스 8백엔드와 91경로 멀티테넌트 서비스로 장기 과제를 받치는 알리바바 통의랩의 에이전트 하네스.
 
@@ -176,6 +178,8 @@
   *2-Hour 64M LLM from Zero* — 설정에서 파라미터를 다시 계산해 검증하는 63.9M dense/MoE 구조(Qwen3 계열 정렬)와, 사전학습→SFT→LoRA→DPO→PPO/GRPO/CISPO→도구 호출 에이전트 RL→증류까지 단계별 시간·비용을 공개한 재현 스택.
 - [**AutoClip (`zhouxiaoka/autoclip`)**](./llm/zhouxiaoka-autoclip.md) ⭐ `12.3k+`  
   *Selection as the Bottleneck* — 5,000자 블록 단위로 개요·타임라인·점수·제목을 뽑고 문턱 0.7에 fallback 보충과 상한 절단을 두며, 문장·정지 기반 경계 정련(전진 25초·모델 확장 60초 상한)과 숏 단위 얼굴·입모양 구도(crop 대 fit), 8개 플랫폼 선언 테이블과 단계별 실측 비용(1시간 43분 → 7.5분·0.09위안)을 공개한 로컬 우선 클리핑 앱.
+- [**OpenUI (`thesysdev/openui`)**](./llm/thesysdev-openui.md) ⭐ `22.5k+` (MIT, lang-core 1.3.0, spec 1.0)  
+  *The Interface as a Compiler Target* — 컴포넌트 라이브러리에서 시스템 프롬프트를 생성하고 모델이 `이름 = 식` 한 줄 단위 DSL을 스트리밍하면 접두사마다 유효한 페이지로 파싱·평가·렌더하며("스트림 종료 = 배치 파싱" 불변식), 위치 인자를 와이어 ABI로 쓰고 이름 단위 패치 병합으로 증분 편집하며, 가장 작은 단위만 버리는 16개 오류 코드와 스키마 시그니처 `hint`로 모델 재프롬프트 루프를 닫고, 58개 적합성 픽스처·53개 기본 컴포넌트·5개 채팅 플랫폼 네이티브 컴파일로 JSON-Render 대비 토큰 52.8%·지연 약 2.1배를 줄이는 생성 UI 언어.
 - [**formal-math (`anthropics/formal-math`)**](./llm/anthropics-formal-math.md) ⭐ `1.9k+` (Apache-2.0)  
   *The Statement Is the Trusted Surface* — 논문 6편을 Lean 4로 옮겨 `Challenge`(신뢰 명제)와 `Solution`(미신뢰 증명)을 분리하고, 555개 명제를 Comparator·lean4export·독립 커널 nanoda·landrun으로 재검증하며, 허용 공리를 propext·Classical.choice·Quot.sound로 닫은 기계 검증 수학 산출물.
 
@@ -187,8 +191,8 @@
    - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분, 스키마 의미 계층과 온톨로지 컴파일(용어·열 사상·지표 SQL·값 검증 조인·답 가능성 등급)
    - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
-   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산), 구독 기반 CLI 에이전트 함대 운영(워크트리 격리·디스패치 완료 권한·3단 종료 증거·원격 실행 평면·배치 증명), 브랜드 디자인 시스템의 텍스트 계약화(토큰 그래프·산문 규칙·에이전트용 DESIGN.md 코퍼스)
-   - **LLM/자동화 (LLM & Automation)**: 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획), HTML/타임라인 선언을 정수 프레임 시계로 렌더하는 결정론적 영상 파이프라인(린트 계약·카탈로그·분산 청크 렌더), 기계 검증 수학(Lean 4 명제 표면·독립 커널 재검증·허용 공리 감사·AI 작성 증명)
+   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산), 구독 기반 CLI 에이전트 함대 운영(워크트리 격리·디스패치 완료 권한·3단 종료 증거·원격 실행 평면·배치 증명), 브랜드 디자인 시스템의 텍스트 계약화(토큰 그래프·산문 규칙·에이전트용 DESIGN.md 코퍼스), 장기 기억 아키텍처(사실·경험·관측 네트워크 분해·시간 구간 정규화·엔티티·인과 그래프·다전략 검색과 순위 융합·토큰 예산 인터페이스·관측 통합·판단 전용 결정 모델)
+   - **LLM/자동화 (LLM & Automation)**: 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획), HTML/타임라인 선언을 정수 프레임 시계로 렌더하는 결정론적 영상 파이프라인(린트 계약·카탈로그·분산 청크 렌더), 기계 검증 수학(Lean 4 명제 표면·독립 커널 재검증·허용 공리 감사·AI 작성 증명), 생성 UI 언어(라이브러리에서 프롬프트 생성·스트리밍 부분 파싱 불변식·위치 인자 ABI·상태·질의·액션 의미론·이름 단위 증분 편집·채팅 플랫폼 네이티브 컴파일)
 2. **분석 기준**:
    - 아키텍처 및 핵심 구조 요약
    - 기존 모델/도구 대비 차별점 및 벤치마크 SOTA 성과
