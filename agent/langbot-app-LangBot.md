@@ -76,7 +76,7 @@ $$
 레이트리밋은 고정 창(fixed window) 카운터다.
 
 $$
-c_{q, w}(t) = \#\left\lbrace m \in M_{q} : \left\lfloor t_{m} / w \right\rfloor = \left\lfloor t / w \right\rfloor \right\rbrace, \qquad \text{admit} \iff c_{q, w}(t) < L
+c_{q, w}(t) = \left| \lbrace m \in M_{q} : \lfloor t_{m} / w \rfloor = \lfloor t / w \rfloor \rbrace \right|, \qquad \text{admit} \iff c_{q, w}(t) < L
 $$
 
 구현은 세 가지를 더 한다. 첫째, 세션 컨테이너 맵을 10,000개로 상한하고 60초마다 TTL(최소 300초) 정리와 가장 오래된 항목 축출을 수행한다. 둘째, 모든 보유 세션이 대기 중이면 **입장을 거부**해 공격자가 제어하는 맵이 무한히 자라지 않게 한다. 셋째, `wait` 전략은 다음 창까지 `sleep`한다. 다만 대기 후 이전 창의 `count`를 그대로 쓰는 경로가 남아 있어(창이 바뀌면 `records`를 비우고 1로 시작하는 분기와, 아니면 `count + 1` 하는 분기) 한 번의 초과가 창 경계에서 상쇄될 수 있다. §4에서 다시 다룬다.
@@ -123,10 +123,10 @@ $$
 
 ### G. 워크플로 — 27개 스텝, 시간 예산, 루프 상한
 
-워크플로는 Chat·Agent와 나란한 네 번째 프로세서다. 그래프는 트리거별 `start` 스텝 하나에서 출발해 분기·루프·지연을 걷고, LangBot에는 Execution API로만 접근한다. 스텝 카탈로그는 27종(`agent`, `tool`, `operation`, `call`, `llm`, `classify`, `extract`, `knowledge`, `random`, `code`, `history`, `tts`, `asr`, `platform`, `condition`, `remember`, `set`, `transform`, `reply`, `ask`, `send`, `http`, `handoff`, `loop`, `delay`, `table`, `start`)이고, 실행 예산은 다음과 같다.
+워크플로는 Chat·Agent와 나란한 네 번째 프로세서다. 그래프는 트리거별 `start` 스텝 하나에서 출발해 분기·루프·지연을 걷고, LangBot에는 Execution API로만 접근한다. 스텝 카탈로그는 27종(`agent`, `tool`, `operation`, `call`, `llm`, `classify`, `extract`, `knowledge`, `random`, `code`, `history`, `tts`, `asr`, `platform`, `condition`, `remember`, `set`, `transform`, `reply`, `ask`, `send`, `http`, `handoff`, `loop`, `delay`, `table`, `start`)이고(예산 단위는 초, 대기 시간 제외), 실행 예산은 다음과 같다.
 
 $$
-\text{budget} = 600\mathrm{s} \text{(waits excluded)}, \qquad \#\mathrm{steps} \le 1000, \qquad \left| \mathrm{loop} \right| \le 500, \qquad \mathrm{depth} \le 8
+\text{budget} = 600, \quad N_{\mathrm{steps}} \le 1000, \quad \left| \mathrm{loop} \right| \le 500, \quad \mathrm{depth} \le 8
 $$
 
 `ask`(사람 대기)와 `delay`(지연)는 시간 예산을 쓰지 않고, 최대 지연·대기 모두 24시간이다. 재시도 가능 스텝 집합(`RETRYABLE`)은 읽기·계산 스텝으로 한정하고, `start`·`condition`·`handoff`는 폴백이 없다. 프로세서가 서로를 부르는 깊이는 8단계로 막는다. 이 수치들은 "워크플로가 조용히 무한 루프에 빠지지 않는다"는 계약을 수로 표현한 것이다.
