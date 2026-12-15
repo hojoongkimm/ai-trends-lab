@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-74-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-76-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -15,11 +15,11 @@
 | 카테고리 | 설명 | 주요 키워드 | 문서 수 |
 | :--- | :--- | :--- | :---: |
 | [**🕸️ Graph**](./graph) | 그래프 신경망(GNN), 지식 그래프, Graph RAG, 시맨틱 계층·온톨로지 | Graph Neural Networks, PyG, GraphRAG, Knowledge Graph, Semantic Layer, Ontology | 6 |
-| [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 서빙 인프라 | SAM 2, vLLM, Video DeltaNet, Memory Planning | 3 |
+| [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 음성 파운데이션 모델 서빙, 서빙 인프라 | SAM 2, vLLM, Video DeltaNet, Memory Planning, TTS/STT | 4 |
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층, 장기 기억 아키텍처, 자기개선 학습 루프, 멀티플랫폼 IM 에이전트 런타임 | Autonomous Agent, Swarms, Retrieval Infrastructure, Agent Memory, Long-Term Memory, Self-Improving Loop, IM Bot Platform | 13 |
 | [**⚡ Harness**](./harness) | 에이전트 실행 환경, 구독형 CLI 함대 운영, 워크트리 격리, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, Fleet Runtime, Worktree Isolation, SDD Toolkit, Eval Harness, Execution Boundary | 16 |
-| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약, 코딩 정책 프롬프트 | Agent Skills, Tool-Use, Computer Use, DESIGN.md, Policy Prompts | 24 |
+| [**🛠️ Skills**](./skills) | 에이전트 도구 사용, 컴퓨터 인터랙션, 모듈형 역량, 디자인 시스템 텍스트 계약, 코딩 정책 프롬프트, 응답 형태 정책 | Agent Skills, Tool-Use, Computer Use, DESIGN.md, Policy Prompts, Output Shape | 25 |
 | [**⚙️ Automation**](./automation) | 경량 에이전트 자동화, 워크플로우 오케스트레이션, 실시간 OSINT 수집·점수화 파이프라인 | Headless Agent, VPS Deployment, Scalable Loops, OSINT Pipeline, Triage Index | 5 |
 | [**🧠 LLM**](./llm) | 파운데이션 모델 응용, 최소 재현 스택, 구조화 추론, 기계 검증 수학, 생성 UI 언어 | LLM Apps, Pretraining Reproduction, Production Reasoning, Lean 4, Formal Math, Generative UI, Streaming DSL | 5 |
 
@@ -48,6 +48,8 @@
   *High-Throughput Serving Engine* — PagedAttention과 지속적 배치 처리로 GPU 메모리 낭비를 없앤 고성능 추론 엔진.
 - [**FreeVideo (`FlashML-org/FreeVideo`)**](./deep-learning/FlashML-org-FreeVideo.md) ⭐ `5.6k+` (Apache-2.0, VDN-H3)  
   *Placement as a Per-Request Solve* — 50개 트랜스포머 블록을 VRAM·핀 RAM·디스크 3층에 요청마다 다시 배치하고, 432.5 MB 블록과 측정된 활성값 표로 상주 수를 `min(44, ⌊(B−A)/w⌋)`로 자르며, RAM이 요구하는 만큼만 올리는 이중 용량 규칙·14 GiB 전송 슬롯·5백엔드 어텐션 프로브·H16 회전 W8A8 int8·8+3 2패스와 게이트 캐시로 8 GB VRAM에서 768p 영상을 만드는 적응형 실행기.
+- [**Voicebox (`jamiepine/voicebox`)**](./deep-learning/jamiepine-voicebox.md) ⭐ `62.8k+` (MIT, v0.7.3)  
+  *Local Voice I/O as One Stack* — 9개 TTS 엔진(Qwen3-TTS 0.6B/1.7B·CustomVoice·VoiceDesign·LuxTTS·Chatterbox 23개 언어·Turbo·TADA 1B/3B·Kokoro 82M·OmniVoice 24개 언어)과 Whisper 5종·Parakeet TDT를 `ModelConfig` 선언 레지스트리(needs_trim·retries_runaway·supports_instruct·licence)로 묶어 분기 대신 능력 행으로 접고, 기본 800자(설정 100–5,000)·5만자 입력을 문장 경계로 쪼개 50 ms 선형 교차페이드로 이으며, 발화→2,000 ms 무음→발화 패턴과 1,000 ms 내부 무음 트림으로 EOS 미스·꼬리 환각을 복구하고 단일 서열 큐·64×64 행렬곱 자가진단·4,096 MB VRAM 경고로 GPU 하나를 중재하며, MCP 15도구·OpenAI 호환 `/v1`·`/speak`로 에이전트에 음성을 붙이는 로컬 음성 I/O 스택.
 
 ### 3. Machine Learning (Tabular & Data-Centric)
 - [**TabM (`yandex-research/tabm`)**](./machine-learning/yandex-research-tabm.md) ⭐ `1.1k+` (ICLR 2025)  
@@ -138,6 +140,8 @@
   *Procedure as the Unit of Knowledge* — 177개 과학 스킬을 6필드 닫힌 머리말과 `SKILL.md`+3계층 디렉터리 계약으로 묶고, 상주 설명문 7.1%·중앙값 워크플로 23.9%로 3층 점진 공개 비용을 실측하며, 어휘 코사인 최근접 0.129와 포인터 12.3배 농축으로 설명문 라우팅을 측정하고, `database-lookup` 한 스킬에 80개 DB 검색 계약(자격 57·등록 18·제한 3)을 모으며, 스크립트를 내는 121개 전부에 테스트 스위트를 붙이고(인터프리터 4종·표준 라이브러리 전용 39·설치 불가 16), 주간 LLM 보안 스캔(177개·472건·오탐 분류표)과 109개 릴리스 태그 고정을 함께 운영하면서 과제 수준 평가가 없음을 논문에 명시한 과학 절차 지식 코퍼스.
 - [**Ponytail (`DietrichGebert/ponytail`)**](./skills/DietrichGebert-ponytail.md) ⭐ `211k+` (MIT, v5.4.0)  
   *A Necessity Ladder as Executable Policy* — 52줄 프롬프트에 순서가 고정된 6단 사다리(존재해야 하나 → 이 코드베이스에 있나 → 표준/플랫폼 → 설치 의존성 → 한 줄 → 최소 코드)와 절대 자르지 않는 집합(신뢰 경계 검증·데이터 손실 오류 처리·보안·접근성·하드웨어 보정)을 함께 선언하고, SessionStart 훅이 2,000자·4,000파일·3초 상한의 정규식 코드베이스 지도를 실패 개방으로 주입하며, 규칙 사본 7종을 바이트 비교로 고정하고, 39과제×5회×585세션에 좋은/나쁜 참조로 자체 검증되는 계측기·gzip 정보량·완결성·비대·블라인드 판정기와 과제 중앙값→기하 평균→부트스트랩 구간→부호 검정으로 줄 수 -53%·출력 토큰 -45%·비용 -26%·시간 -41%를 보고하면서, 기준선 대비 답변 품질은 유의차 없음과 테스트가 존재하는 셀에서 버그 검거율 69% vs 77%라는 반전까지 공개한 코딩 정책 스킬.
+- [**i-have-adhd (`ayghri/i-have-adhd`)**](./skills/ayghri-i-have-adhd.md) ⭐ `66.5k+` (MIT, v0.5.0)  
+  *Output Shape as a Falsifiable Policy* — 142줄 정책에 10규칙(행동 우선·번호 단계·매 턴 상태 재진술·목록 5항목 상한·서두/요약/마무리 금지)과 6개 예외(설명 요청·파괴적 작업·디버그 나선·모호성·규칙이 답을 지우는 경우·하네스 우선)를 함께 선언하고, 발송 전 5단 삭제 연산과 2문항 검증으로 점검을 닫으며, 규칙/비활성 마커 쌍과 최신 마커 판독·압축 감지로 멱등 주입하는 상태 기계를 Pi·OMP 네이티브 확장에 두고 17개 런타임 사영과 사본 동기화 CI를 유지하면서, 14과제×3회×84행 블라인드 5차원 판정에서 4.045→4.473(+0.427)·차단 사유 7→3을 기록하고도 절대 조건 `B=0` 때문에 릴리스 게이트를 통과하지 못했다고 스스로 공개한 응답 형태 정책 스킬.
 
 ### 6. Agent Systems & Swarms
 - [**ruflo (`ruvnet/ruflo`)**](./agent/ruvnet-ruflo.md) ⭐ `81k+`  
@@ -197,9 +201,9 @@
 
 1. **탐색 범위 (Coverage)**:
    - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분, 스키마 의미 계층과 온톨로지 컴파일(용어·열 사상·지표 SQL·값 검증 조인·답 가능성 등급)
-   - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화
+   - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화, 로컬 음성 I/O 스택(다중 엔진 TTS·STT 프로토콜 사영·문장 청킹과 교차페이드·실패 모드 복구·가속기 자가진단·MCP 음성 계약)
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
-   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산), 구독 기반 CLI 에이전트 함대 운영(워크트리 격리·디스패치 완료 권한·3단 종료 증거·원격 실행 평면·배치 증명), 브랜드 디자인 시스템의 텍스트 계약화(토큰 그래프·산문 규칙·에이전트용 DESIGN.md 코퍼스), 장기 기억 아키텍처(사실·경험·관측 네트워크 분해·시간 구간 정규화·엔티티·인과 그래프·다전략 검색과 순위 융합·토큰 예산 인터페이스·관측 통합·판단 전용 결정 모델), 자기개선 학습 루프(캐시 불변식 아래의 포크된 기억·스킬 리뷰·기억 문자 예산과 거절·세션 경계 학습·결정론 노화 전이와 선택적 LLM 합병·궤적 생성과 압축), 코딩 정책 프롬프트(순서 고정 필요성 사다리·불변 안전 집합·1테스트 규칙·부채 원장·좋은/나쁜 참조 자기검증 벤치마크·다중 호스트 규칙 사영)
+   - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산), 구독 기반 CLI 에이전트 함대 운영(워크트리 격리·디스패치 완료 권한·3단 종료 증거·원격 실행 평면·배치 증명), 브랜드 디자인 시스템의 텍스트 계약화(토큰 그래프·산문 규칙·에이전트용 DESIGN.md 코퍼스), 장기 기억 아키텍처(사실·경험·관측 네트워크 분해·시간 구간 정규화·엔티티·인과 그래프·다전략 검색과 순위 융합·토큰 예산 인터페이스·관측 통합·판단 전용 결정 모델), 자기개선 학습 루프(캐시 불변식 아래의 포크된 기억·스킬 리뷰·기억 문자 예산과 거절·세션 경계 학습·결정론 노화 전이와 선택적 LLM 합병·궤적 생성과 압축), 코딩 정책 프롬프트(순서 고정 필요성 사다리·불변 안전 집합·1테스트 규칙·부채 원장·좋은/나쁜 참조 자기검증 벤치마크·다중 호스트 규칙 사영), 응답 형태 정책(판정 가능한 출력 규칙·삭제 연산과 발송 전 검증·마커 멱등 주입과 압축 감지·블라인드 쌍대 평가와 릴리스 게이트)
    - **LLM/자동화 (LLM & Automation)**: 실시간 OSINT 수집·사건 클러스터링·지수화 파이프라인(유사도 구제 규칙·스트림 간 상관 신뢰도·방법론 버전 지수·신선도 계약), 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획), HTML/타임라인 선언을 정수 프레임 시계로 렌더하는 결정론적 영상 파이프라인(린트 계약·카탈로그·분산 청크 렌더), 기계 검증 수학(Lean 4 명제 표면·독립 커널 재검증·허용 공리 감사·AI 작성 증명), 생성 UI 언어(라이브러리에서 프롬프트 생성·스트리밍 부분 파싱 불변식·위치 인자 ABI·상태·질의·액션 의미론·이름 단위 증분 편집·채팅 플랫폼 네이티브 컴파일)
 2. **분석 기준**:
    - 아키텍처 및 핵심 구조 요약
