@@ -62,10 +62,10 @@ $$
 이 시스템의 성능 주장은 모델이 아니라 **모델이 탐색하는 가설 공간의 모양**에서 나온다. 자유 형식 파이썬은 "무엇이든 쓸 수 있는" 공간이지만, 그 공간의 대부분은 3D 편집과 무관하거나 조용히 깨진다. Sculta는 세 겹으로 공간을 자른다.
 
 1. **연산 대수**. 원시 도형 16종(`box`·`cyl`·`cone`·`sphere`·`icosphere`·`torus`·`revolve`·`arc_tube`·`tube`·`extrude2d`·`pipe`·`gear`·`loft`·`thread`·`sweep`·`text3d`)과 연산자(불리언·패턴·위상 변형)만 존재한다. 임의의 버텍스 조작은 표현할 수 없다.
-2. **문법 제약 디코딩**. 파서와 샘플러가 같은 `grammar/sculta_pipe.gbnf`를 공유하고, 다음 토큰의 허용 집합 $V(G, x_{<t})$를 곱한 뒤 재정규화한다.
+2. **문법 제약 디코딩**. 파서와 샘플러가 같은 `grammar/sculta_pipe.gbnf`를 공유하고, 다음 토큰의 허용 집합 $V(G, x_{\lt t})$를 곱한 뒤 재정규화한다.
 
 $$
-p_{\theta}\left(x_t \mid x_{<t}\right) = \frac{p_{\theta}^{\mathrm{raw}}\left(x_t \mid x_{<t}\right) \cdot \mathbf{1}\left[x_t \in V\left(G, x_{<t}\right)\right]}{\sum_{x'} p_{\theta}^{\mathrm{raw}}\left(x' \mid x_{<t}\right) \cdot \mathbf{1}\left[x' \in V\left(G, x_{<t}\right)\right]}
+p_{\theta}\left(x_t \mid x_{\lt t}\right) = \frac{p_{\theta}^{\mathrm{raw}}\left(x_t \mid x_{\lt t}\right) \cdot \mathbf{1}\left[x_t \in V\left(G, x_{\lt t}\right)\right]}{\sum_{x'} p_{\theta}^{\mathrm{raw}}\left(x' \mid x_{\lt t}\right) \cdot \mathbf{1}\left[x' \in V\left(G, x_{\lt t}\right)\right]}
 $$
 
 3. **불변식 게이트**. 문법을 통과한 프로그램도 실행 뒤 `MeshInvariants`를 통과해야 커밋된다.
