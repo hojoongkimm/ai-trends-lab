@@ -1,7 +1,7 @@
 # 🚀 AI Trend Archive
 
 [![Tracked Categories](https://img.shields.io/badge/Tracked%20Categories-8-blue.svg)](#-categories--quick-navigation)
-[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-80-blue.svg)](#-categories--quick-navigation)
+[![Analysis Reports](https://img.shields.io/badge/Analysis%20Reports-81-blue.svg)](#-categories--quick-navigation)
 [![Auto Curation](https://img.shields.io/badge/Curation-Daily%20Updated-brightgreen.svg)](#-curation--tracking-policy)
 [![Open Source](https://img.shields.io/badge/Open%20Source-Awesome%20List-orange.svg)](#)
 
@@ -15,7 +15,7 @@
 | 카테고리 | 설명 | 주요 키워드 | 문서 수 |
 | :--- | :--- | :--- | :---: |
 | [**🕸️ Graph**](./graph) | 그래프 신경망(GNN), 지식 그래프, Graph RAG, 시맨틱 계층·온톨로지 | Graph Neural Networks, PyG, GraphRAG, Knowledge Graph, Semantic Layer, Ontology | 6 |
-| [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 음성 파운데이션 모델 서빙, 서빙 인프라 | SAM 2, vLLM, Video DeltaNet, Memory Planning, TTS/STT | 4 |
+| [**👁️ Deep Learning**](./deep-learning) | 비전/비디오 파운데이션 모델, 로컬 영상 확산 서빙, 음성 파운데이션 모델 서빙, 서빙 인프라, 다중 장치 뇌 활동 파운데이션 모델(EEG·MEG·iEEG·fMRI·fNIRS) | SAM 2, vLLM, Video DeltaNet, Memory Planning, TTS/STT, Brain Foundation Model, NeuralBench, Masked Autoencoder, Residual Vector Quantization | 5 |
 | [**📊 Machine Learning**](./machine-learning) | 정형 딥러닝, 데이터 중심 AI, 라벨 품질 정제 | TabM, Cleanlab, Tabular DL, Confident Learning | 2 |
 | [**🤖 Agent**](./agent) | 자율 AI 에이전트, 멀티에이전트 스웜, 지식 공급 계층, 장기 기억 아키텍처, 자기개선 학습 루프, 멀티플랫폼 IM 에이전트 런타임, 교전 규칙 컴파일형 레드팀 런타임, 에이전트용 헤드리스 3D·CAD 솔리드 모델링 엔진 | Autonomous Agent, Swarms, Retrieval Infrastructure, Agent Memory, Long-Term Memory, Self-Improving Loop, IM Bot Platform, Red-Team Runtime, RoE Compilation, Headless 3D/CAD Modeling, Declarative Geometry DSL | 15 |
 | [**⚡ Harness**](./harness) | 에이전트 실행 환경, 구독형 CLI 함대 운영, 워크트리 격리, 벤치마크 평가, 명세 기반 개발(SDD) 절차, 런타임 제어 | Agent Harness, Fleet Runtime, Worktree Isolation, SDD Toolkit, Eval Harness, Execution Boundary | 16 |
@@ -50,6 +50,8 @@
   *Placement as a Per-Request Solve* — 50개 트랜스포머 블록을 VRAM·핀 RAM·디스크 3층에 요청마다 다시 배치하고, 432.5 MB 블록과 측정된 활성값 표로 상주 수를 `min(44, ⌊(B−A)/w⌋)`로 자르며, RAM이 요구하는 만큼만 올리는 이중 용량 규칙·14 GiB 전송 슬롯·5백엔드 어텐션 프로브·H16 회전 W8A8 int8·8+3 2패스와 게이트 캐시로 8 GB VRAM에서 768p 영상을 만드는 적응형 실행기.
 - [**Voicebox (`jamiepine/voicebox`)**](./deep-learning/jamiepine-voicebox.md) ⭐ `62.8k+` (MIT, v0.7.3)  
   *Local Voice I/O as One Stack* — 9개 TTS 엔진(Qwen3-TTS 0.6B/1.7B·CustomVoice·VoiceDesign·LuxTTS·Chatterbox 23개 언어·Turbo·TADA 1B/3B·Kokoro 82M·OmniVoice 24개 언어)과 Whisper 5종·Parakeet TDT를 `ModelConfig` 선언 레지스트리(needs_trim·retries_runaway·supports_instruct·licence)로 묶어 분기 대신 능력 행으로 접고, 기본 800자(설정 100–5,000)·5만자 입력을 문장 경계로 쪼개 50 ms 선형 교차페이드로 이으며, 발화→2,000 ms 무음→발화 패턴과 1,000 ms 내부 무음 트림으로 EOS 미스·꼬리 환각을 복구하고 단일 서열 큐·64×64 행렬곱 자가진단·4,096 MB VRAM 경고로 GPU 하나를 중재하며, MCP 15도구·OpenAI 호환 `/v1`·`/speak`로 에이전트에 음성을 붙이는 로컬 음성 I/O 스택.
+- [**Universal Brain Model (`facebookresearch/universal-brain`)**](./deep-learning/facebookresearch-universal-brain.md) ⭐ `1.7k+` (MIT 코드·CC BY-NC 4.0 가중치, v0.1.1)  
+  *One Encoder for Five Brain Recording Devices* — EEG·MEG·iEEG·fMRI·fNIRS를 장치별 토크나이저(0.5초·2초 패치)와 MNI 공간 3D Fourier 위치·시간·센서 타입·장치 임베딩으로 1,024 토큰 창에 접어 넣고, 75%를 마스킹한 뒤 온라인 k-means 잔차 벡터 양자화(4×512, iEEG 4×2,048) 코드 CE·patch 로그표준편차 회귀·Llama-3.2-3B/w2v-BERT 2.0/DINOv2-L 자극 특징(20 Hz, 5,120차원) 예측을 함께 학습한 1.6M–308M 파라미터 뇌 활동 파운데이션 모델. 113.1k시간·526개 연구·38.1k명으로 사전학습해 74과제·132 task–device 쌍·60개 모델의 NeuralBench에서 5개 장치 모두 1위(EEG 46.9·MEG 38.5·iEEG 43.5·fMRI 52.9·fNIRS 36.1)이고, 검증 손실의 멱법칙 스케일링과 자극 특징 목표의 +1.6점 이득을 보이며, `pip install universal-brain`과 CPU 튜토리얼 5종으로 tiny 가중치를 바로 돌릴 수 있으나 공개 가중치는 출시 승인 부분집합·90k 스텝(논문 대형 모델은 396k 스텝)이라는 한계가 있다.
 
 ### 3. Machine Learning (Tabular & Data-Centric)
 - [**TabM (`yandex-research/tabm`)**](./machine-learning/yandex-research-tabm.md) ⭐ `1.1k+` (ICLR 2025)  
@@ -209,7 +211,7 @@
 
 1. **탐색 범위 (Coverage)**:
    - **그래프 (Graph/GNN)**: 지식 그래프, Graph RAG, OGB 벤치마크, 이종 그래프 신경망, 코드 지식 그래프와 출력 예산 배분, 스키마 의미 계층과 온톨로지 컴파일(용어·열 사상·지표 SQL·값 검증 조인·답 가능성 등급)
-   - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화, 로컬 음성 I/O 스택(다중 엔진 TTS·STT 프로토콜 사영·문장 청킹과 교차페이드·실패 모드 복구·가속기 자가진단·MCP 음성 계약)
+   - **딥러닝 (Deep Learning)**: 컴퓨터 비전/비디오 파운데이션 모델, 디퓨전, 추론/서빙 가속 엔진, 소비자 GPU용 영상 확산의 실행 계획·메모리 배치·양자화, 로컬 음성 I/O 스택(다중 엔진 TTS·STT 프로토콜 사영·문장 청킹과 교차페이드·실패 모드 복구·가속기 자가진단·MCP 음성 계약), 다중 장치 뇌 활동 파운데이션 모델(장치별 토크나이저·MNI Fourier 위치 임베딩·온라인 RVQ 코드 예측·자극 특징 약지도·정규화 벤치마크)
    - **머신러닝 (Machine Learning)**: 정형 데이터 딥러닝, AutoML, 데이터 중심 AI, 라벨 노이즈 정제
    - **에이전트/하네스/스킬 (Agentic AI)**: 자율 인지 루프, 런타임 보안/하네스, 휴먼 인 더 루프 승인·리뷰 표면, 브라우저 관측·도구 사용 표면, 브라우저 실행 런타임과 격리 계약, 엔지니어링 스킬 팩, 도메인 지식 스킬 번들, 디자인-투-코드 스킬 파이프라인, 에이전트-애플리케이션 프로토콜, 스킬 역량 실측 평가, 자율성 예산과 완료 검증, 검증 주도 도구 표면, GUI→CLI 하네스 생성과 에이전트 네이티브 인터페이스 계약, 모바일 기기 제어 하네스와 연산 어휘 추상화, PTY 기반 멀티 CLI 감독과 제출 확인 전달, 설정 감사와 공급망 보안, 연구 검증 게이트를 둔 집필·리뷰 스킬 스위트, 최소 실행 하네스와 모델-하네스 분리 평가, 로컬 추론 오프로딩과 서빙 속도 힐클라임 스킬, 장기 과제용 하네스(컨텍스트 예산·권한 격자·검증 SOP·샌드박스 툴 실행), 스킬 유통 계층(내용 해시 잠금·커밋 고정 복원·다중 하네스 사영), 플러그인 규격과 공식 마켓플레이스(6개 표면 매니페스트·클라이언트 가시성 술어·MCP 보관 모드·크로스 하네스 생성 트리), 설정 권고 계층(정적 신호 프로파일·결정 표 사상·카디널리티 예산·읽기 전용 진단), 명세 기반 개발 절차의 계약화(산출물 계약·아티팩트 계층 해석·다중 에이전트 문법 사영·카탈로그 거버넌스), 벤더 공식 형식 지식 스킬 팩(지역 문법 어휘·외부 도구 미번들 계약·다중 클라이언트 매니페스트 사영·릴리스 자산 단일화), 디자인 안티패턴 검출과 슬롭 판정(결정론 규칙 레지스트리·다중 스캔 엔진 사영·문턱 근처 강등·훅의 비차단 컨텍스트 주입), 원격 에이전트 제어 평면(소유 경계·의도 커밋과 효과 분리·능력 계약·권한 상한 교집합·바이트 단위 전송 예산), 구독 기반 CLI 에이전트 함대 운영(워크트리 격리·디스패치 완료 권한·3단 종료 증거·원격 실행 평면·배치 증명), 브랜드 디자인 시스템의 텍스트 계약화(토큰 그래프·산문 규칙·에이전트용 DESIGN.md 코퍼스), 장기 기억 아키텍처(사실·경험·관측 네트워크 분해·시간 구간 정규화·엔티티·인과 그래프·다전략 검색과 순위 융합·토큰 예산 인터페이스·관측 통합·판단 전용 결정 모델), 자기개선 학습 루프(캐시 불변식 아래의 포크된 기억·스킬 리뷰·기억 문자 예산과 거절·세션 경계 학습·결정론 노화 전이와 선택적 LLM 합병·궤적 생성과 압축), 코딩 정책 프롬프트(순서 고정 필요성 사다리·불변 안전 집합·1테스트 규칙·부채 원장·좋은/나쁜 참조 자기검증 벤치마크·다중 호스트 규칙 사영), 응답 형태 정책(판정 가능한 출력 규칙·삭제 연산과 발송 전 검증·마커 멱등 주입과 압축 감지·블라인드 쌍대 평가와 릴리스 게이트), 호출 주선 경제학(상시 컨텍스트 부하 대 인간 인지 부하·라우터와 합성 온램프·문서 계층 사다리와 선도 단어·단계 경계 결정 트리·티켓 DAG 전선과 두 축 리뷰), 교전 규칙 컴파일형 레드팀 런타임(목표 DAG와 목표별 새 컨텍스트·대화형 셸 완료 판정·출력 예산 3계층·안전 임계 미들웨어 슬롯 게이트), 플러그인 마켓플레이스 계약(여섯 표면 매니페스트·설치·인증·제품 정책 3필드·출처 좌표와 무결성 잠금·토큰 예산 4갈래와 감점 합산 평가), 에이전트용 헤드리스 3D·CAD 솔리드 모델링 엔진(선언형 파이프 언어와 의미 선택자·기본값 워터타이트 불변식과 자동 롤백·O(1) 카피온라이트 트랜잭션·국소 CSG와 기하 지문 인증서·내보내기 경계의 해석 B-Rep 승격·무GPU 뷰 렌더·GBNF 문법 제약 디코딩·MCP 스키마 예산)
    - **LLM/자동화 (LLM & Automation)**: 실시간 OSINT 수집·사건 클러스터링·지수화 파이프라인(유사도 구제 규칙·스트림 간 상관 신뢰도·방법론 버전 지수·신선도 계약), 에이전틱 RAG, 코드 리뷰·보안 감사 파이프라인, 경량 백그라운드 오케스트레이션, 도메인 증거 조립과 스케줄 실행, 장편 미디어의 숏폼 재가공 파이프라인, 완성된 영상에서 제작 방식으로 거슬러 올라가는 역설계(샷 경계·모델 판정·복각 계획), HTML/타임라인 선언을 정수 프레임 시계로 렌더하는 결정론적 영상 파이프라인(린트 계약·카탈로그·분산 청크 렌더), 기계 검증 수학(Lean 4 명제 표면·독립 커널 재검증·허용 공리 감사·AI 작성 증명), 생성 UI 언어(라이브러리에서 프롬프트 생성·스트리밍 부분 파싱 불변식·위치 인자 ABI·상태·질의·액션 의미론·이름 단위 증분 편집·채팅 플랫폼 네이티브 컴파일)
