@@ -91,7 +91,7 @@ EDM 계열은 $x_t = x_0 + \sigma(t) \epsilon$, $\epsilon \sim \mathcal{N}(0, \s
 v2.0에서 `physicsnemo-sym` 저장소가 아카이브되고 핵심 기능(기호 PDE 정의, 자동 공간 미분, 물리 잔차 평가)이 `physicsnemo.sym`으로 올라왔다. PDE는 SymPy로 인라인 정의하고 `PhysicsInformer`가 잔차를 계산한다. PINN의 표준 손실은 PDE 잔차·경계 조건·데이터 항의 가중합이다.
 
 $$
-\mathcal{L}(\theta) = \lambda_r \frac{1}{N_r} \sum_{i=1}^{N_r} \left\lvert \mathcal{N}[u_\theta](x_i) \right\rvert^2 + \lambda_b \frac{1}{N_b} \sum_{j=1}^{N_b} \left\lvert \mathcal{B}[u_\theta](x_j) \right\rvert^2 + \lambda_d \frac{1}{N_d} \sum_{k=1}^{N_d} \left\lvert u_\theta(x_k) - u_k \right\rvert^2
+\mathcal{L}(\theta) = \lambda_r \frac{1}{N_r} \sum_{i=1}^{N_r} \left\lvert \mathcal{N}\left( u_\theta(x_i) \right) \right\rvert^2 + \lambda_b \frac{1}{N_b} \sum_{j=1}^{N_b} \left\lvert \mathcal{B}\left( u_\theta(x_j) \right) \right\rvert^2 + \lambda_d \frac{1}{N_d} \sum_{k=1}^{N_d} \left\lvert u_\theta(x_k) - u_k \right\rvert^2
 $$
 
 여기서 $\mathcal{N}$은 나비에–스토크스 같은 미분 연산자, $\mathcal{B}$는 경계·초기 조건 연산자다. 예제는 `examples/cfd/ldc_pinns`(Lid-Driven Cavity, 순수 물리 학습), `examples/cfd/inverse_pinns`(역문제), `examples/cfd/darcy_physics_informed`(데이터+물리, DeepONet·PINO), `examples/cfd/mhd_pino`, `examples/cfd/swe_nonlinear_pino`다. `physicsnemo.sym.eq.gradients`의 `compute_connectivity_tensor`가 희소 연결 텐서로 공간 미분을 계산한다.
