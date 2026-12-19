@@ -52,7 +52,7 @@ $$
 각 시점의 입력 토큰은 `s1` 임베딩과 `s2` 임베딩을 더한 계층 임베딩에, 다섯 개 달력 특징(minute, hour, weekday, day, month)을 각각 임베딩해 합산한 시간 임베딩을 더한다(`learn_te=true`). Transformer는 RoPE를 쓴 멀티헤드 어텐션 블록을 $L$층 쌓고, RMSNorm 뒤 `DualHead`가 `s1` 로짓(어휘 $2^{10}=1{,}024$)을 낸다. 그다음 `s1`을 샘플링(학습 시 teacher forcing 가능)해 그 임베딩을 질의로 `DependencyAwareLayer`(크로스 어텐션이 있는 조건부 갱신)를 거쳐 `s2` 로짓을 낸다.
 
 $$
-p_\theta(a_{1:T}, b_{1:T} \mid u) = \prod_{t=1}^{T} p_\theta\left( a_t \mid h_{<t}, u \right) p_\theta\left( b_t \mid h_{<t}, a_t, u \right)
+p_\theta(a_{1:T}, b_{1:T} \mid u) = \prod_{t=1}^{T} p_\theta\left( a_t \mid h_{1:t-1}, u \right) p_\theta\left( b_t \mid h_{1:t-1}, a_t, u \right)
 $$
 
 여기서 $a_t$는 `s1`, $b_t$는 `s2`, $u$는 시간 임베딩(과 선택적 스탬프)이다. 이 인수분해는 20비트 코드를 한 번에 1,048,576-분류로 예측하는 대신 1,024-분류 두 번으로 쪼개며, `s2`가 `s1`에 조건화되도록 순서를 강제한다.
@@ -68,7 +68,7 @@ HF 공개 `config.json`과 논문 Table 1을 합치면 다음과 같다.
 | Kronos-base | Tokenizer-base | 512 | 12 | 832 | 2,048 | 16 | 102.3M | ✅ `NeoQuasar/Kronos-base` |
 | Kronos-large | Tokenizer-base | 512 | 18 | 1,664 | 3,072 | 32 | 499.2M | ❌ 비공개 |
 
-- small·base·mini는 `s1_bits=10`, `s2_bits=10`, 어휘 $2^{20}$, `token_dropout_p` 0.1(기본 드롭아웃은 small이 0.1–0.25로 더 큼)이고, large는 논문 Table 1 기준 18층·$d_{\text{model}}$ 1,664·32헤드·약 0.5B 파라미터다.
+- small·base·mini는 `s1_bits=10`, `s2_bits=10`, 어휘 $2^{20}$, `token_dropout_p` 0.1(기본 드롭아웃은 small이 0.1–0.25로 더 큼)이고, large는 논문 Table 1 기준 18층 · $d_{\text{model}}$ 1,664 · 32헤드·약 0.5B 파라미터다.
 - `max_context`(small·base 512)가 최대 입력 길이이고, 긴 이력은 `KronosPredictor`가 자동으로 잘라 낸다(추론 루프는 슬라이딩 버퍼로 `max_context`를 유지).
 - 기본 예측 horizon은 데이터 빈도로 조절한다. 1분봉에 512토큰이면 약 8.5시간, 5분봉이면 약 42시간, 일봉이면 약 2년이다.
 
@@ -193,7 +193,7 @@ pred_df = predictor.predict(df=x_df, x_timestamp=x_timestamp, y_timestamp=y_time
 ## 4. 한계점 및 실패 모드 (Limitations & Trade-offs)
 
 1. **8개월 넘게 커밋이 멈춰 있다**. 마지막 push는 2026-04-13(`67b630e`)이고 조회 시점 2026-12-19까지 약 8개월간 커밋이 없다. 릴리스·태그도 없다. 최근 주간 급상승은 과거 인기의 재부상 성격이지 새 개발의 결과가 아니다. 열린 이슈는 319건이다.
-2. **대형 모델 가중치 비공개**. Kronos-large(499.2M, 18층·$d_{\text{model}}$ 1,664)는 README 모델 조에서 공개 표시가 ❌로 비어 있다. 논문의 스케일링 결과를 재현하려면 직접 사전학습해야 하고, 공개 가중치는 mini·small·base에 한정된다.
+2. **대형 모델 가중치 비공개**. Kronos-large(499.2M, 18층 · $d_{\text{model}}$ 1,664)는 README 모델 조에서 공개 표시가 ❌로 비어 있다. 논문의 스케일링 결과를 재현하려면 직접 사전학습해야 하고, 공개 가중치는 mini·small·base에 한정된다.
 3. **정규화 창 누출 수정이 늦었다**. 2026-04-11 PR #227 "Fix data leakage in normalization window"가 머지되기 전 코드로 계산된 파인튜닝·백테스트 수치는 정규화 통계가 미래 구간을 포함했을 수 있다. README의 예시 백테스트 그림도 이 수정 전후를 구분하지 않는다.
 4. **백테스트는 데모다**. README 스스로 "생산용 퀀트 시스템이 아니며 포트폴리오 최적화·리스크 팩터 중립화 같은 정교한 기법이 필요하다"고 밝힌다. 예시 전략은 상위 50종목 보유·5종목 교체·최소 5일 보유의 단순 top-K이고, 거래 비용·슬리피지·시장 충격·유동성 제약을 모델링하지 않는다.
 5. **확률적 예측의 해석**. 출력은 온도 $T$·top-p로 샘플링한 경로의 평균이다. 경로 분산이 곧 예측 불확실성을 뜻하지 않으며, 보정된 예측 구간(covered interval)을 제공하지 않는다. `sample_count`와 $T$를 바꾸면 점 예측이 달라진다.
@@ -212,6 +212,6 @@ pred_df = predictor.predict(df=x_df, x_timestamp=x_timestamp, y_timestamp=y_time
 - **다차원 연속 시계열의 계층적 이산 토큰화**. BSQuantizer(이진 구면 양자화)와 `s1`(10비트)·`s2`(10비트) 순차 예측을 조합하면, 6차원 봉을 1,024-분류 두 번으로 다룰 수 있다. 절제 실험에서 병렬 하위 토큰보다 순차 조건화가 RankIC·변동성 MAE 모두에서 앞섰다는 결과는, **다차원 금융 데이터를 토큰 모델로 다룰 때의 계층 설계**에 직접 쓸 수 있는 근거다.
 - **자기회귀 금융 파운데이션 모델의 평가 설계**. RankIC(+93%/+87%)뿐 아니라 변동성 MAE(−9%), 합성 데이터 판별 점수·TSTR(충실도·유용성), long-only top-k 투자 시뮬레이션(AER·IR)을 함께 보고하는 구성은, 생성·예측·의사결정을 한 모델로 평가하는 틀로 참고할 수 있다. 동시에 백테스트 단순화·비용 미반영 같은 한계도 함께 읽어야 한다.
 - **확률적 예측의 경로 평균과 결정론 회귀 테스트**. 추론은 온도·top-p로 샘플링한 다중 경로를 데이터 공간에서 평균하고, 회귀 테스트는 `top_k=1`·`sample_count=1` 결정론 경로로 HF 리비전을 핀해 고정 MSE(0.008979·0.003741)를 확인한다. 확률적 생성 모델의 재현성을 확보하는 실무적 방법(샘플링을 끄고 해시·수치를 고정)의 예다.
-- **금융 시계열 파인튜닝 레시피**. Qlib A주와 CSV 두 경로, 토크나이저 → 예측기 순서의 2단계 파인튜닝, lookback 90·predict 10·학습률 $2\times 10^{-4}$/$4\times 10^{-5}$·AdamW($\beta_2=0.95$, wd 0.1) 설정은 다른 자산·빈도에 적응할 때 출발점이 된다. 단, 정규화 창 누출 수정 이후의 코드로 다시 측정해야 한다.
+- **금융 시계열 파인튜닝 레시피**. Qlib A주와 CSV 두 경로, 토크나이저 → 예측기 순서의 2단계 파인튜닝, lookback 90·predict 10·학습률 $2\times 10^{-4}$ / $4\times 10^{-5}$ · AdamW($\beta_2=0.95$, wd 0.1) 설정은 다른 자산·빈도에 적응할 때 출발점이 된다. 단, 정규화 창 누출 수정 이후의 코드로 다시 측정해야 한다.
 - **도메인 한정 TSFM의 설계 교훈**. 범용 TSFM의 금융 데이터 비중이 1% 미만이라는 진단은, "도메인 데이터를 전용 토크나이저로 처음부터 학습하는 것이 범용 모델에 조건을 붙이는 것보다 나을 수 있다"는 가설의 사례다. 같은 논리를 주문장(LOB)·체결 데이터·센서 로그 같은 고잡음 도메인에 적용할 수 있다.
 - **실무 진입점**. `pip install -r requirements.txt` 뒤 `KronosTokenizer.from_pretrained("NeoQuasar/Kronos-Tokenizer-base")`와 `Kronos.from_pretrained("NeoQuasar/Kronos-small")`로 바로 예측할 수 있고, 재현성 확인은 `pytest tests/test_kronos_regression.py`가 가장 빠르다. 실사용 전에는 ① 대형 가중치 비공개와 8개월 정체를 감안해 유지보수 리스크를 평가하고, ② 정규화 창 누출 수정(#227) 이후의 코드로 백테스트를 다시 돌리고, ③ 거래 비용·슬리피지·리스크 중립화를 넣은 별도 평가를 거쳐야 한다. 금융 데이터·가중치의 라이선스와 투자 책임은 사용자 몫이다.
