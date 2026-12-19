@@ -102,7 +102,7 @@ ShardTensor는 입력 데이터의 공간 차원을 하드웨어 제약에서 �
 
 ### G. PhysicsNeMo-Mesh — GPU 네이티브 메시와 시뮬레이션 케이스
 
-`physicsnemo.mesh`(272파일)는 PyVista와 비슷한 메시 처리를 GPU에서 배치로, PyTorch 자동 미분 안에서 한다. 점·셀·메시 전체에 이름과 형태를 붙이는 의미(semantics)와, 경계 조건·지정값까지 포함한 완전한 PDE 문제 사양인 시뮬레이션 케이스를 갖는다. arXiv:2610.39072의 수치는 GB200 GPU 한 장에서 메시 연산이 VTK(72스레드) 대비 **6.2–1,068배** 빠르고, 케이스 전체 로딩이 VTK 파일 읽기보다 **8.0–88배**(같은 필드를 읽을 때 8.0배) 빠르다는 것이다. 학습과 겹쳐 돌릴 때 전처리 비용은 127 ms Transolver 스텝 기준 처리량의 **2.1%**다. 그래서 하나의 저장 데이터셋(예: DrivAerML)이 Transolver·GeoTransolver·GLOBE 세 모델을 모두 먹일 수 있다.
+`physicsnemo.mesh`(272파일)는 PyVista와 비슷한 메시 처리를 GPU에서 배치로, PyTorch 자동 미분 안에서 한다. 점·셀·메시 전체에 이름과 형태를 붙이는 의미(semantics)와, 경계 조건·지정값까지 포함한 완전한 PDE 문제 사양인 시뮬레이션 케이스를 갖는다. arXiv:2610.39072의 수치는 GB200 GPU 한 장에서 메시 연산이 VTK(72스레드) 대비 **6.2–1,068배** 빠르고, 케이스 전체 로딩이 VTK 파일 읽기보다 **8.0–88배**(같은 필드를 읽을 때 8.0배) 빠르다는 것이다. 학습과 겹쳐 돌릴 때 전처리 비용은 127 ms Transolver 스텝 기준 처리량의 **2.1%** 수준이다. 그래서 하나의 저장 데이터셋(예: DrivAerML)이 Transolver·GeoTransolver·GLOBE 세 모델을 모두 먹일 수 있다.
 
 v2.3.0은 셀의 측정값(measure)에 비례해 고정 개수의 셀을 뽑는 `sample_cells_systematic`을 추가하고, Horvitz-Thompson 가중치로 편향 없는 합을 추정한다.
 
