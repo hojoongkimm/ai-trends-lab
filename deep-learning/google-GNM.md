@@ -59,7 +59,7 @@ $$
 \mathbf{v}^{(i)}=\sum_{k=1}^{K}w_{k,i}\ \mathbf{X}_k\ \mathcal{H}(\mathbf{V}_{B,i})
 $$
 
-여기서 $\mathcal{H}(\mathbf{v})=(\mathbf{v}^{\top},1)^{\top}$는 동차 좌표 확장이고 $\mathbf{X}_k\in\mathbb{R}^{4\times 4}$는 운동 사슬을 따라 전파된 관절별 전역 변환이다. 토폴로지는 $N_V=17{,}821$ 정점, 관절은 $K=4$(목·머리·왼눈·오른눈)이며, 블렌드 가중치와 운동 사슬은 예술가가 수작업으로 설계하고 템플릿 관절 위치는 예술가가 배치한다.
+여기서 $\mathcal{H}(\mathbf{v})=(\mathbf{v}^{\top},1)^{\top}$는 동차 좌표 확장이고 $X_k\in\mathbb{R}^{4\times 4}$는 운동 사슬을 따라 전파된 관절별 전역 변환이다. 토폴로지는 $N_V=17{,}821$ 정점, 관절은 $K=4$(목·머리·왼눈·오른눈)이며, 블렌드 가중치와 운동 사슬은 예술가가 수작업으로 설계하고 템플릿 관절 위치는 예술가가 배치한다.
 
 **합성 선형 기저.** 정점 단위 전역 PCA 대신 해부 부위별로 기저를 잘라 쌓는다.
 
@@ -83,7 +83,13 @@ $$
 | 표정 $\mathbf{E}$ | pupil | 1 | 수작업 기하 기저: 계수 $-3$에서 동공 반지름 0, $0$에서 홍채 반지름의 절반, $+3$에서 홍채 전체 |
 | 표정 합계 | — | **383** | 논문 Table 1은 tongue를 31로만 세어 합계 382로 적었으나, 저장소 테스트는 `tongue_mean`을 별도 성분으로 세어 383을 요구함 |
 
-각 PCA 성분은 고유벡터에 고유값을 곱해 분산 비례 스케일을 맞춘다(직교하지만 단위 길이는 아님). 그래서 신원·표정 계수의 유효 범위가 통일되고, 0 계수가 완전한 중립 얼굴이 된다. 논문 식으로는 $\mathbf{b}_i=\mathcal{F}^{-1}(\overline{\mathbf{b}}_i\lambda_i)$다. 신원 기저는 정점별로 눈알을 0으로 만든 뒤 PCA하고, 각 성분이 만드는 양·음 경계 변형에서 눈꺼풀에 가장 잘 맞는 눈알 강체 이동을 찾아 다시 채워 넣는다. 표정 기저는 부위별로 직교하지만 인접 영역 마스크가 조금 겹쳐 경계에서 선형 혼합된다.
+각 PCA 성분은 고유벡터에 고유값을 곱해 분산 비례 스케일을 맞춘다(직교하지만 단위 길이는 아님). 그래서 신원·표정 계수의 유효 범위가 통일되고, 0 계수가 완전한 중립 얼굴이 된다. 논문 식으로는 다음과 같다.
+
+$$
+b_i=\mathcal{F}^{-1}(\overline{\mathbf{b}}_i\lambda_i)
+$$
+
+신원 기저는 정점별로 눈알을 0으로 만든 뒤 PCA하고, 각 성분이 만드는 양·음 경계 변형에서 눈꺼풀에 가장 잘 맞는 눈알 강체 이동을 찾아 다시 채워 넣는다. 표정 기저는 부위별로 직교하지만 인접 영역 마스크가 조금 겹쳐 경계에서 선형 혼합된다.
 
 **눈알 2구 모델.** 공막 구(반지름 $r_s\approx 14.6$ mm, 고정)와 각막 구(반지름 $r_c$)의 중심을 잇는 광축으로 정의한다. 생리 분포는 융륜 반지름 $r_l\sim\mathcal{N}(6.0,0.44^2)$ mm, 각막 반지름 $r_c\sim\mathcal{N}(8.5,0.73^2)$ mm이고, 각막의 미묘한 곡률은 합성 데이터의 LED 반사(glint)와 시선 추정에 직접 영향을 주므로 신원 공간에 포함한다. 양쪽 눈은 같은 $\mathbf{I}^{(\mathrm{eye})}$와 $\mathbf{E}^{(\mathrm{pupil})}$ 계수를 공유해 좌우 대칭이다.
 
@@ -100,7 +106,7 @@ $$
 
 ### D. GLR·GMR — 조밀 랜드마크와 피드포워드 3D 초기화
 
-- **GLR**은 448×448 크롭에서 729개 점(얼굴 663 + 혀 66, `dense_663_with_tongue`)의 픽셀 좌표와 등방 분산(`landmarks_variances`, 픽셀$^2$)을 낸다. ViT-L(TIPSv2 사전학습) 버전은 약 1.59 GB, ViT Edge XXS(처음부터 학습) 버전은 약 33 MB다. `metadata.json`(약 75 KB)에 크롭 설정(확장 계수 0.2), GNM v4 정점 인덱스 729개, 연결 간선 637개가 들어 있다.
+- **GLR**은 448×448 크롭에서 729개 점(얼굴 663 + 혀 66, `dense_663_with_tongue`)의 픽셀 좌표와 등방 분산(`landmarks_variances`, 픽셀 제곱 단위)을 낸다. ViT-L(TIPSv2 사전학습) 버전은 약 1.59 GB, ViT Edge XXS(처음부터 학습) 버전은 약 33 MB다. `metadata.json`(약 75 KB)에 크롭 설정(확장 계수 0.2), GNM v4 정점 인덱스 729개, 연결 간선 637개가 들어 있다.
 - **검출기**: `IterativeDetector`는 최대 3회 패스, 수렴 IoU 0.95로 ROI를 반복 정제하고, `SlidingWindowDetector`는 `min(H,W)` 대비 배율 (0.75, 1.0, 1.25), 겹침 0.8, 패딩 0.2, NMS IoU 0.1로 어려운 이미지를 탐색한다. 두 검출기 모두 랜드마크 불확실성 평균으로 신뢰도 $1/(1+\bar{\sigma})$를 매긴다.
 - **불확실성 추적**: `LandmarkTracker`는 프레임마다 검출하지 않고, ROI 정규화 분산의 지정 백분위수(기본 100.0%)가 이전 유효 프레임 대비 급증하면(분산 스파이크) 신뢰도를 떨어뜨려 재검출을 유도한다. `ConfidenceTracker`는 프레임별 최고 신뢰도 상자를 한 트랙으로 묶는다.
 - **GMR**은 252×252 크롭을 ViT-L(TIPSv2)로 인코딩하고, 파라미터 그룹마다 전용 토큰을 두는 트랜스포머 크로스 어텐션 디코딩 헤드로 `identity.coefficients`[1,253], `expression.coefficients`[1,383], `rotations.rotmats`[1,4,3,3], `translation.camera`[1,3]을 낸다. 기본 서명 `inference`는 이미지만 받고, `inference_with_camera_to_image` 서명은 3×3 핀홀 내참 행렬을 추가로 받는다.
@@ -133,7 +139,7 @@ $$
 
 **OpenXR 매퍼.** 383차 PCA 표정을 68개 `XR_ANDROID_face_tracking` 블렌드셰이프(안면 63 + 혀 5, 값 $[0,1]$)로 사상하는 2.58 MiB MLP TFLite 모델이다. 8개 `eyes_look_*` 응시 채널은 0으로 마스킹되고, 응시는 GNM 눈 관절 회전을 `EyeLookConverter`에 넣어 채운다. 역방향 OpenXR→PCA는 GNM `HEAD` 기저와 `OPENXR_HEAD` 기저 사이의 정규화 최소제곱 사영이다. 영상용 후처리기로 선택적 시간 평활, 혀, 윙크(`EyeWinkPostprocessor`)가 상태를 유지하며 프레임별로 적용된다. 오픈소스 릴리스에는 68채널 리그를 갖춘 glTF 2.0 아바타 4종(`openxr-avatars-v1`)도 제공된다.
 
-**의미 샘플러(이중 CVAE).** 신원 샘플러는 조건 벡터 $\mathbf{c}_{\mathrm{id}}$와 표준정규 잠재 $\mathbf{z}$를 받아 신원 계수를, 표정 샘플러는 표정 조건 $\mathbf{c}_{\mathrm{exp}}$로 표정 계수를 생성한다.
+**의미 샘플러(이중 CVAE).** 신원 샘플러는 조건 벡터 $c_{\mathrm{id}}$와 표준정규 잠재 $\mathbf{z}$를 받아 신원 계수를, 표정 샘플러는 표정 조건 $c_{\mathrm{exp}}$로 표정 계수를 생성한다.
 
 $$
 \boldsymbol{\beta}=f_{\mathrm{id}}(\mathbf{z}_{\mathrm{id}},\mathbf{c}_{\mathrm{id}}),\qquad \boldsymbol{\phi}=f_{\mathrm{exp}}(\mathbf{z}_{\mathrm{exp}},\mathbf{c}_{\mathrm{exp}})
@@ -147,7 +153,13 @@ $$
 | 학습 표본 | 12K | 12K |
 | 정규화 | L1 재구성 + $w_{\mathrm{KL}}$ KL, 4,000스텝에 0→0.05 주기적 어닐링, 조건 mixup $\lambda\sim\mathrm{Beta}(0.2,0.2)$ | 동일 |
 
-조건 벡터를 인코더·디코더 입력에 모두 이어 붙이는 대칭 CVAE이고, 손실은 $\mathcal{L}_{\mathrm{CVAE}}=\mathcal{L}_{\mathrm{recon}}+w_{\mathrm{KL}}\mathcal{L}_{\mathrm{KL}}$이다. L1 재구성을 쓰는 이유는 극단 표정·날카로운 해부 경계의 고주파를 뭉개지 않기 위해서고, 사후 붕괴(posterior collapse)를 막기 위해 KL 가중을 키우는 주기적 어닐링을 쓴다. 조건 mixup이 이산 조건 간 연속 보간(예: 민족 40%/60%, 행복 70% + 놀람 30%)을 자연스럽게 만든다.
+조건 벡터를 인코더·디코더 입력에 모두 이어 붙이는 대칭 CVAE이고, 손실은 다음과 같다.
+
+$$
+\mathcal{L}_{\mathrm{CVAE}}=\mathcal{L}_{\mathrm{recon}}+w_{\mathrm{KL}}\mathcal{L}_{\mathrm{KL}}
+$$
+
+L1 재구성을 쓰는 이유는 극단 표정·날카로운 해부 경계의 고주파를 뭉개지 않기 위해서고, 사후 붕괴(posterior collapse)를 막기 위해 KL 가중을 키우는 주기적 어닐링을 쓴다. 조건 mixup이 이산 조건 간 연속 보간(예: 민족 40%/60%, 행복 70% + 놀람 30%)을 자연스럽게 만든다.
 
 ### G. 텍스처 좌표 — UDIM 1001–1007
 
