@@ -231,7 +231,7 @@ Harness²는 JobBench Score 4개 구성 모두에서 기준선 중 1위이고, L
 
 ### E. 메커니즘 소거와 재귀의 효과(논문 Table 3·Figure 5·6·7)
 
-Gemini 3.5 Flash·OpenCode·$k=1$에서 라이브러리·범위 편집자·합성을 각각 제거한 소거 결과다.
+Gemini 3.5 Flash·OpenCode 구성에서 $k=1$로 라이브러리·범위 편집자·합성을 각각 제거한 소거 결과다.
 
 | 구성 | WorkBuddy Avg. | JobBench |
 | :--- | ---: | ---: |
