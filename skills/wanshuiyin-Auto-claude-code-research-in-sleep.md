@@ -1,7 +1,7 @@
 # 🔬 ARIS (wanshuiyin/Auto-claude-code-research-in-sleep): 자면서 돌리는 자율 연구 하네스 — 88개 마크다운 스킬·교차 모델 적대 리뷰 게이트·3층 증거 감사 체인·영속 연구 위키
 
 - **Repository**: [wanshuiyin/Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) · 소개 페이지 [wanshuiyin.github.io/Auto-claude-code-research-in-sleep/ARIS_INTRO.html](https://wanshuiyin.github.io/Auto-claude-code-research-in-sleep/ARIS_INTRO.html) · 기술 보고서 [arXiv:2605.03042](https://arxiv.org/abs/2605.03042) ("ARIS: Autonomous Research via Adversarial Multi-Agent Collaboration", Ruofeng Yang·Yongcan Li·Shuai Li, 2026-05-04 제출, Hugging Face Daily Paper #1 배지)
-- **Stars**: ⭐ 21,318 (forks 1,686, watchers 31, open issues 108, created 2026-03-10 07:31 UTC, last push 2026-12-24 10:10 UTC, 기본 브랜치 `main`, 누적 커밋 **1,406개**, GitHub 기여자 **100명**(상위 `wanshuiyin` 703·`Functionhx` 22·`SiyuanChenToDo` 21·`ly-xxx` 13·`Dennis-Huangm` 12), 릴리스 **46**·태그 46(최신 `v0.4.28`, 2026-09-28 09:38 UTC, 별도 `aris-code` 브랜치의 Rust 독립 CLI **ARIS-Code**; 자산 누적 다운로드 21,051, `v0.4.28` 3,011; `dsh-aris v0.1.1` 2026-09-16), GitHub 언어 **Python**(2.34 MB)·Shell(316 KB)·HTML(187 KB)·PowerShell(95 KB), **MIT**(`LICENSE`, 1,067 B), 저장소 크기 34,975 KB; 트리 API 집계로 항목 1,051개·파일 **788개**·블롭 합 39.42 MB(`skills/` 597항목 7.5 MB, `docs/` 183파일 16 MB, `tests/` 93항목 1.1 MB, `tools/` 57항목 1.0 MB, `mcp-servers/` 41항목 0.5 MB, `templates/` 22, `aris-monitor/` 9, `.github/` 10, 루트 26파일), 루트 `README.md` **1,852줄·247,086 B**(중국어 `README_CN.md` 208,489 B, `AGENT_GUIDE.md` 21,841 B, `SETUP_GUIDE.md` 12,295 B); 2026-12-25 22:44~22:52 KST `gh api`·트리 API·얕은 클론(`d2d7484`, PR #558 "README: add a prominent Arena leaderboard badge", 12-24 10:10 UTC) 실측. 아침 브리핑(07:50 KST) 값은 21,296 별·daily +43이었다.
+- **Stars**: ⭐ 21,318 (forks 1,686, watchers 31, open issues 108, created 2026-03-10 07:31 UTC, last push 2026-12-24 10:10 UTC, 기본 브랜치 `main`, 누적 커밋 **1,406개**, GitHub 기여자 **100명**(상위 `wanshuiyin` 703·`Functionhx` 22·`SiyuanChenToDo` 21·`ly-xxx` 13·`Dennis-Huangm` 12), 릴리스 **46**·태그 46(최신 `v0.4.28`, 2026-09-28 09:38 UTC, 별도 `aris-code` 브랜치의 Rust 독립 CLI **ARIS-Code**; 자산 누적 다운로드 21,051, `v0.4.28` 3,011; `dsh-aris v0.1.1` 2026-09-16), GitHub 언어 **Python**(2.34 MB)·Shell(316 KB)·HTML(187 KB)·PowerShell(95 KB), **MIT**(`LICENSE`, 1,067 B), 저장소 크기 34,975 KB; 트리 API 집계로 항목 1,051개·파일 **788개**·블롭 합 39.42 MB(`skills/` 597항목 7.5 MB, `docs/` 183파일 16 MB, `tests/` 93항목 1.1 MB, `tools/` 57항목 1.0 MB, `mcp-servers/` 41항목 0.5 MB, `templates/` 22, `aris-monitor/` 9, `.github/` 10, 루트 26파일), 루트 `README.md` **1,852줄·247,086 B**(중국어 `README_CN.md` 208,489 B, `AGENT_GUIDE.md` 21,841 B, `SETUP_GUIDE.md` 12,295 B); 2026-12-25 22:44~22:52 KST `gh api`·트리 API·얕은 클론(`d2d7484`, PR #558 "README: add a prominent Arena leaderboard badge", 12-24 10:10 UTC) 실측. 같은 날 07:50 KST 조회 값은 21,296 별·daily +43이었다.
 - **Category**: `Skills` / Autonomous Research Workflow Skill Suite & Cross-Model Review Harness
 - **Project**: GitHub 사용자 `wanshuiyin`의 오픈소스 연구 하네스 **ARIS**(Auto-Research-In-Sleep, ⚔️🌙). "경량 Markdown 전용 스킬"을 표방하며, 하나의 `SKILL.md` 묶음으로 문헌 조사 → 아이디어 발굴 → GPU 실험 → 자동 리뷰 루프 → 논문 집필 → 반박 → 재투고 → 발표·포스터 → 특허·증명까지 이어 붙인다. 핵심 규약은 **"실행자(executor)는 Claude Code 등이 맡고, 리뷰어는 다른 모델군(기본 Codex MCP의 `gpt-6-astra`, xhigh)**"이라는 교차 모델 적대 협업이다. arXiv 보고서는 3계층(execution·orchestration·assurance) 연구 하네스로 자신을 규정한다.
 - **License / Runtime**: **MIT**. 스킬은 전부 Markdown(`skills/<name>/SKILL.md`), 도우미·게이트·설치기는 Python 3(표준 라이브러리 중심, 테스트는 `pytest`·`httpx`)와 Bash/PowerShell. MCP 브리지 12개(`codex-exec`·`claude-review`·`gemini-review`·`antigravity-exec`·`grok-exec`·`cursor-exec`·`llm-chat`·`minimax-chat`·`feishu-bridge`·`manual-review`·`codex-image2`·`model-worker`)가 Python으로 들어 있다. 실행 호스트는 Claude Code(기본)·Codex CLI(별도 미러)·Cursor·Trae·Antigravity·GitHub Copilot CLI·OpenClaw·DeepSeek Harness. 선택 의존성은 LaTeX(`latexmk`·`pdfinfo`), Zotero·Obsidian·Feishu, GPU(원격 SSH·로컬·Vast.ai·Modal). 별도 `aris-code` 브랜치에 Rust(Cargo) 독립 CLI가 있다.
@@ -11,7 +11,7 @@
 
 ## 1. 연구 배경 및 시스템 병목 (Systems Research Problem)
 
-arXiv:2605.03042가 지목하는 장기 자율 연구의 핵심 실패 모드는 겉으로 드러나는 붕괴가 아니라 **"그럴듯하지만 근거가 없는 성공(plausible unsupported success)"**이다. 오래 도는 에이전트는 증거 부족·오보고·실행자 프레이밍의 무의식적 상속을 안고도 "완료"라고 보고한다. README와 `ARIS_INTRO.md`가 직접 꼽는 병목은 일곱이다.
+arXiv:2605.03042가 지목하는 장기 자율 연구의 핵심 실패 모드는 겉으로 드러나는 붕괴가 아니라 **"그럴듯하지만 근거가 없는 성공(plausible unsupported success)"**, 즉 증거가 불완전하거나 오보고되거나 실행자 프레이밍을 조용히 물려받은 주장이다. 오래 도는 에이전트는 증거 부족·오보고·실행자 프레이밍의 무의식적 상속을 안고도 "완료"라고 보고한다. README와 `ARIS_INTRO.md`가 직접 꼽는 병목은 일곱이다.
 
 1. **동일 모델 자기 검토의 상관 오류**. 같은 모델 계열이 실행과 리뷰를 같이 맡으면 같은 맹점을 공유해 국소 최소에 갇힌다. ARIS는 실행자와 리뷰어의 **모델군이 달라야** 한다고 못 박는다("Claude executes, GPT reviews"). `ARIS_INTRO.md`는 실제 NeurIPS 실행에서 `codex-reply`로 같은 스레드를 이어 가며 **3/10 → 8/10으로 점수가 부풀려진** 사례를 들며 "리뷰어 독립성"을 규약으로 세웠다. 동일 모델군 리뷰는 기능이 아니라 결함으로 취급된다.
 2. **문헌 → 아이디어 → 실험 → 집필 → 반박의 통합 오케스트레이션이 취약하다**. 개별 단계는 AI가 압축할 수 있지만 단계 사이의 인수인계와 상태가 끊긴다. 세션이 끊기면 어느 단계까지 끝났는지 기록도 없다.
@@ -124,7 +124,7 @@ $$
 
 ### E. Assurance 층 — 3층 주장 감사 체인과 결정론 사전검사
 
-`ARIS_INTRO.md`가 "3-layer audit chain"이라 부르는 핵심 불변식은 **"실행자는 자기 무결성을 판단하지 않는다"**이다.
+`ARIS_INTRO.md`가 "3-layer audit chain"이라 부르는 핵심 불변식은 **"실행자는 자기 무결성을 판단하지 않는다"**, 즉 무결성은 실행자가 아니라 교차 모델 심사단이 판정한다는 뜻이다.
 
 | 층 | 스킬 | 묻는 것 | 시점 |
 | :---: | :--- | :--- | :--- |
@@ -258,7 +258,7 @@ Hugging Face 논문 페이지에서 리뷰어 한 명이 "논문에 실험·결�
 
 - **점수 궤적(README "Score Progression", 실제 실행 1건)**: 초기 5.0/10 → R1 6.5 → R2 6.8 → R3 7.0 → R4 **7.5/10**, 4라운드 동안 자율로 GPU 실험 20회 이상 수행, 내러티브 재프레이밍, 재현 실패한 주장 폐기. 평균 상승은 라운드당 +0.625점이다.
 - **논문 집필 루프**: 4/10 → 8.5/10(2라운드) 사례를 README가 제시한다. `ARIS_INTRO.md`는 같은 실행의 최종본이 8페이지 본문(ICLR 9페이지 상한), overfull `\hbox` 0, ICLR 형식 준수라고 적는다.
-- **커뮤니티 쇼케이스 3편**: CS 논문 투고(CSPaper AI 리뷰 8/10 "Top 50% of accepted papers"), AAAI 2026 투고(Stanford Agentic Reviewer 7/10), UAV-CC(IEEE TGRS 심사 중). README는 **"이 점수는 AI 리뷰 신호이지 학회 채택이 아니며, ARIS가 AI 리뷰 루프를 통해 최적화하므로 높은 AI 점수는 예상된 부산물"**이라고 명시한다.
+- **커뮤니티 쇼케이스 3편**: CS 논문 투고(CSPaper AI 리뷰 8/10 "Top 50% of accepted papers"), AAAI 2026 투고(Stanford Agentic Reviewer 7/10), UAV-CC(IEEE TGRS 심사 중). README는 **"이 점수는 AI 리뷰 신호이지 학회 채택이 아니며, ARIS가 AI 리뷰 루프를 통해 최적화하므로 높은 AI 점수는 예상된 부산물"** 이라고 명시한다.
 - **AutoResearch Arena**: 8개 자동 연구 프레임워크(ARIS·AI-Scientist-v2·AI-Researcher·AutoResearchClaw·DeepScientist·Dr. Claw·EvoScientist·VeriLoop)를 도커에서 각자 네이티브 워크플로로 돌려 최종 결과 + 증거 연결 6개 과정 차원(계획 품질·실행 견고성·증거-결론 폐합 등)으로 채점하는 리더보드. "우리도 구축에 참여했다"고 README가 밝히므로 독립 평가로 보기 어렵다.
 - **기계적으로 측정되는 것**: 88개 테스트 파일의 1,041개 테스트 함수(Linux·macOS CI), 12개 MCP 브리지의 계약 테스트(호스트 이벤트·모델군 판정·전이표), 스킬 인벤토리·그룹 카탈로그 완전성 검사(모든 `skills/<name>/SKILL.md`가 정확히 한 번 등장), Codex 미러 패리티 검사. 이들 테스트는 **도우미 코드와 문서 계약**을 검증하며, 스킬 산문을 따르는 모델 행동 자체를 측정하지는 않는다.
 
