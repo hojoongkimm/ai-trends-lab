@@ -81,7 +81,7 @@ $$
 **중계 `dsh-go-relay/1`.** 자가 호스트는 `base64urlNoPad(SHA256(hostPublicKey32Bytes))`인 43문자 `keyHash`로 색인되고, 중계는 공개키·기기 목록·평문을 저장하지 않는다. 호스트 등록은 X25519 일회성 챌린지-응답으로 "이 공개키의 개인키를 정말 들고 있는가"를 증명한다(전부 0인 저차 점 거부):
 
 $$
-\mathrm{proof} = \mathrm{HMAC}	ext{-}\mathrm{SHA256}\left(\mathrm{X25519}(k_{\mathrm{host}}, s_{\mathrm{pub}}),\ \text{"dsh-go-relay/1:register:"} + \mathrm{nonce} + ":" + \mathrm{publicKey}\right)
+\mathrm{proof} = \mathrm{HMAC}_{\mathrm{SHA256}}\left(\mathrm{X25519}(k_{\mathrm{host}}, s_{\mathrm{pub}}),\ \text{"dsh-go-relay/1:register:"} + \mathrm{nonce} + ":" + \mathrm{publicKey}\right)
 $$
 
 엔드포인트는 `GET <base>/healthz`, `WS /v1/host?id=<keyHash>`, `WS /v1/dial?id=<keyHash>`, `WS /v1/attach?id=<keyHash>` 네 개다. 다이얼러가 전화하면 중계는 32바이트 `ticket`(TTL 20초)을 호스트 제어 연결로 밀어 주고, 호스트가 `attach`하면 `{keyHash, streamId, ticket}`를 한 번만 확인하고 **즉시 삭제**해 재생을 막는다. 기본 할당량은 호스트당 64·전역 1,024 스트림이다. 하트비트는 25,000 ms 주기로 2회 놓치면 `4008`로 끊는다.
@@ -89,10 +89,10 @@ $$
 STUN/TURN 자격은 정적 키를 절대 내려보내지 않고 스트림마다 새로 서명한다(coturn REST 형식):
 
 $$
-\mathrm{username} = \mathrm{expiry} + ":" + \mathrm{safeSubject}, \qquad \mathrm{credential} = \mathrm{base64}\left(\mathrm{HMAC}	ext{-}\mathrm{SHA1}(S_{\mathrm{TURN}}, \mathrm{username})\right)
+\mathrm{username} = \mathrm{expiry} + ":" + \mathrm{safeSubject}, \qquad \mathrm{credential} = \mathrm{base64}\left(\mathrm{HMAC}_{\mathrm{SHA1}}(S_{\mathrm{TURN}}, \mathrm{username})\right)
 $$
 
-`TURN_TTL_SEC`는 기본 3,600초·`60..86400`으로 클램프된다. 구현은 Node 22 무의존성 버전과 Cloudflare Workers + Durable Objects(WebSocket Hibernation, 무료층 SQLite DO) 버전 둘이며 같은 프로토콜을 바이트 단위로 공유한다. **LAN 발견**은 UDP 47115로 `{"dshgo":1,"find":"<sha256 16 hex>"}` 브로드캐스트에 호스트가 유니캐스트로 응답하는 방식이고, 응답은 단서일 뿐 최종 신원은 핸드셰이크가 확정한다. 페어링은 5분 유효·일회용암호을 담은 `dshgo://pair?v=1&k=…&s=…&n=…&a=<ip:port>[&r=<relay>]` 링크/QR 하나다. Windows 방화벽은 프로그램 규칙(`node.exe` 경로)으로만 열고 **전용(private) 프로필만** 허용하며, `GET /dsh-go/v1/gateway`의 `firewall` 상태(`allowed`·`blocked`·`missing`·`null`)를 읽어 UI가 안내한다.
+`TURN_TTL_SEC`는 기본 3,600초·`60..86400`으로 클램프된다. 구현은 Node 22 무의존성 버전과 Cloudflare Workers + Durable Objects(WebSocket Hibernation, 무료층 SQLite DO) 버전 둘이며 같은 프로토콜을 바이트 단위로 공유한다. **LAN 발견**은 UDP 47115로 `{"dshgo":1,"find":"<sha256 16 hex>"}` 브로드캐스트에 호스트가 유니캐스트로 응답하는 방식이고, 응답은 단서일 뿐 최종 신원은 핸드셰이크가 확정한다. 페어링은 5분 유효·일회용 암호를 담은 `dshgo://pair?v=1&k=…&s=…&n=…&a=<ip:port>[&r=<relay>]` 링크/QR 하나다. Windows 방화벽은 프로그램 규칙(`node.exe` 경로)으로만 열고 **전용(private) 프로필만** 허용하며, `GET /dsh-go/v1/gateway`의 `firewall` 상태(`allowed`·`blocked`·`missing`·`null`)를 읽어 UI가 안내한다.
 
 ### D. 브리지와 네이티브 플러그인 — 호스트 계약 `/dsh-go/v1/*`
 
@@ -133,7 +133,7 @@ $$
 q_{\mathrm{child}} = \left\lfloor \frac{Q - u - b}{2} \right\rfloor, \qquad b_{\mathrm{returned}} \text{ on answer / withdraw / disconnect}
 $$
 
-질문·답·철회를 주고받는 메시지는 길이에 따라 본문을 나눈다. 16 KiB를 넘는 질문은 `content: {ref, length}`로 참조만 보내고 수신자가 청크로 받아 가며, 4,000 UTF-16 코드 유닛을 넘는 답은 첫 청크 + `content`만 실어 보내고 `read`로전문을 받는다(발신 호스트는 최근 32개의 장문 답만 보관). **에이전트는 권한을 싣지 않는다**: 각 에이전트가 무엇을 할 수 있는지는 자기 세션 설정이 정하고, 에이전트가 사람 대신 승인할 수 없다. 폰은 여러 호스트를 동시에 이어 주는 중계자 역할을 하지만, `hive`·`t/…`·`to/…` 스트림만 통과시키고 사람 대화는 다른 호스트로 넘기지 않는다. 기기 패널에서 "다른 기기와 상호 통신"을 끄면 호스트마다 자기 노드만 잇는다.
+질문·답·철회를 주고받는 메시지는 길이에 따라 본문을 나눈다. 16 KiB를 넘는 질문은 `content: {ref, length}`로 참조만 보내고 수신자가 청크로 받아 가며, 4,000 UTF-16 코드 유닛을 넘는 답은 첫 청크 + `content`만 실어 보내고 `read`로 전문을 받는다(발신 호스트는 최근 32개의 장문 답만 보관). **에이전트는 권한을 싣지 않는다**: 각 에이전트가 무엇을 할 수 있는지는 자기 세션 설정이 정하고, 에이전트가 사람 대신 승인할 수 없다. 폰은 여러 호스트를 동시에 이어 주는 중계자 역할을 하지만, `hive`·`t/…`·`to/…` 스트림만 통과시키고 사람 대화는 다른 호스트로 넘기지 않는다. 기기 패널에서 "다른 기기와 상호 통신"을 끄면 호스트마다 자기 노드만 잇는다.
 
 ### F. 휴대폰 조작 — SafetyGate를 최종 승인문으로 둔 3분기 파이프라인
 
