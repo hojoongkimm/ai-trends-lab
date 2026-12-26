@@ -73,7 +73,7 @@
 핸드셰이크 후 각 메시지는 `u8 타입 + u32 빅엔디언 스트림 번호 + 내용`이고, 스트림 번호는 발신자가 연 스트림이 홀수, 호스트가 연 스트림이 짝수다. 타입은 7개(`open`·`data`·`end`·`reset`·`credit`·`ping`·`pong`)이며, 서비스 이름은 `agents`(호스트 자체 포트)·`dsh`·`hive`·`p2p`(중계 위 WebRTC 신호) 4개다. 20초 무소식이면 ping, 다시 20초면 끊는다. 흐름 제어는 스트림마다 시작 크레딧 $C_0 = 256$ KiB로 시작해, 송신자는 열린 창 안에서만 보낼 수 있다.
 
 $$
-0 \;\le\; B_{\mathrm{inFlight}}(s) \;\le\; C_0 + \sum_{i} c_i(s) - \sum_{j} a_j(s), \qquad C_0 = 262{,}144\ \mathrm{bytes}
+0 \le B_{\mathrm{inFlight}}(s) \le C_0 + \sum_{i} c_i(s) - \sum_{j} a_j(s), \qquad C_0 = 262{,}144\ \mathrm{bytes}
 $$
 
 여기서 $c_i(s)$는 수신자가 돌려준 `credit` 크레딧이고 $a_j(s)$는 수신자가 실제로 소화했다고 본 바이트다. 이 예산 덕분에 느린 한 스트림이 다른 스트림을 막지 않는다. 20초·40초의 두 타임아웃과 크레딧 창은 "연결은 살아 있지만 상대가 막힌" 상태를 빨리 별개의 실패로 바꾼다.
@@ -146,7 +146,7 @@ $$
 **합성 이벤트 벤치마크(`phone-device-benchmark-v2`)** 는 실제 기기 측정을 대신하지 않고, 가상 픽스처 위에서 프로덕션 코드 경로를 검증한다. 고정 입력 지연은 모델 200 ms·캡처 5 ms·디스패치 20 ms(느린 내비게이션 마지막 요청만 500 ms)이고, 시나리오마다 다음 가상 시간 분할이 성립하는지 검사한다.
 
 $$
-T_{\mathrm{elapsed}} = T_{\mathrm{model}} + T_{\mathrm{dispatch}} + 5\;\mathrm{ms}\cdot R_{\mathrm{screen}} + T_{\mathrm{wait}} + T_{\mathrm{user}}
+T_{\mathrm{elapsed}} = T_{\mathrm{model}} + T_{\mathrm{dispatch}} + 5\ \mathrm{ms}\cdot R_{\mathrm{screen}} + T_{\mathrm{wait}} + T_{\mathrm{user}}
 $$
 
 요약 매직 헤더는 `# phone-device-benchmark-v2`이고 v1의 8열(`model_calls` `screen_reads` `wait_ms` `output_chars` `user_wait_ms` `elapsed_ms` `confirmations` `capture_nodes`) 뒤에 7열(`dispatches` `handoffs` `ocr_calls` `events` `wait_events` `noise_events` 등)을 덧붙였다. 이벤트 표는 `# phone-device-benchmark-events-v1`로 1,000 ms 가상 버킷별 `content_changed`·`window_changed`·`text_changed`만 낸다. 기준 정책은 첫 이벤트 데드라인 1,500 ms·정적 간격 300 ms·총 상한 3,000 ms, 희소 트리 재시도 최대 4회(400 ms 간격)다. 비교 도구 `tooling/phone_compare.py`는 Python 표준 라이브러리만으로 전·후·델타·퍼센트를 계산하고 unknown을 0으로 채우지 않으며, 16 MiB 입력 상한과 고정 오류 코드(종료 2)를 쓴다.

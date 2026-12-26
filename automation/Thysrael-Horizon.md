@@ -87,7 +87,7 @@ collect(hours) ─▶ raw ─▶ [프로파일 라우팅] ─▶ [채점 0–10]
 각 항목 $i$에 대해 라우팅된 프로파일을 $p(i)$, 분석 점수를 $s_i \in [0,10] \cup \lbrace \mathrm{null} \rbrace$, 프로파일별 임계값을 $\tau_p \in [0,10]$ 또는 `null`이라 하자. 임계값 필터는 다음 술어다.
 
 $$
-\mathrm{keep}(i) \;\Longleftrightarrow\; \tau_{p(i)} = \mathrm{null} \;\lor\; \left(s_i \ne \mathrm{null} \;\land\; s_i \ge \tau_{p(i)}\right)
+\mathrm{keep}(i) \Longleftrightarrow \tau_{p(i)} = \mathrm{null} \lor \left(s_i \ne \mathrm{null} \land s_i \ge \tau_{p(i)}\right)
 $$
 
 `tech-news` 루브릭은 9–10 Groundbreaking(패러다임 전환·주요 버전·중대 연구), 7–8 High value(중요 개발·기술 심층·새 접근·유용한 도구), 5–6 Interesting(점진 개선·유용한 튜토리얼·중간 관심), 3–4 Low priority(정례 업데이트·얕은 처리·홍보 위주), 0–2 Noise(스팸·주제 밖·사소한 업데이트·순수 홍보)다. 프롬프트는 기술 깊이·참신성·영향·출처 품질·관련성·구체 근거·실질적 토론을 함께 보되, **인기와 기술적 중요성을 동일시하지 말고** 과장 제목에 점수를 주지 말라고 명시한다.
