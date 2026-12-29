@@ -212,7 +212,7 @@ $\mathrm{tier} \in \lbrace \mathrm{Frontier}=4,\quad \mathrm{Large}=3,\quad \mat
 - **가드레일은 승법이고 배제하지 않는다.** 좋은 모델의 순서를 가드레일이 뒤엎지 않고, 벌점이 있어도 0으로 만들지 않는다("Demotes hard but never excludes").
 - **탐험은 불확실성에 비례한다.** 톰슨 샘플링이 자동 탐험이고, 하한 10%는 별도 opt-in 안전장치다.
 - **문턱은 운영자의 것이다.** `rampStart`·`floor`·전략 가중치·피크 시간을 설정 API(`GET/PUT /api/settings/headroom` 등)로 노출하고, 범위 밖·비유한 입력은 조용히 클램프하지 않고 기본값으로 되돌린다.
-- **정직한 한계 문서화.** "Limitations"는 무료 티어 누적의 대가(최전선 모델 없음, 변동 지연, SLA 없음, 하루가 갈수록 실효 지능 하락)를 README 본문에 그대로 적는다. 카탈로그·수치도 "listed free-tier capacity"처럼 주장임을 표시한다.
+- **정직한 한계 문서화.** "Limitations"는 무료 티어 누적의 대가(프론티어 모델 없음, 변동 지연, SLA 없음, 하루가 갈수록 실효 지능 하락)를 README 본문에 그대로 적는다. 카탈로그·수치도 "listed free-tier capacity"처럼 주장임을 표시한다.
 - **로컬 우선·단일 사용자.** 멀티테넌트 인증과 `n > 1`은 의도적으로 없다. "Run this for yourself; don't expose it to the internet."
 
 ---
@@ -281,7 +281,7 @@ README는 OpenRouter·LiteLLM·Portkey와의 기능 비교 이미지를 싣고 "
 
 ### B. 구조적·기술적 실패 모드
 
-- **한도와 가용성이 천장이다.** 최전선 모델(GPT-5.x·Grok 4.x·Kimi K3·DeepSeek V4 Pro·Gemini 3.x)이 무료 티어에 있기는 하지만, 가장 작은 일 한도·가장 긴 대기·가장 잦은 회수/유료 전환을 가진 행들이다. 문서는 "capability limit이 아니라 capacity와 uptime을 예산에 잡으라"고 말한다.
+- **한도와 가용성이 천장이다.** 프론티어 모델(GPT-5.x·Grok 4.x·Kimi K3·DeepSeek V4 Pro·Gemini 3.x)이 무료 티어에 있기는 하지만, 가장 작은 일 한도·가장 긴 대기·가장 잦은 회수/유료 전환을 가진 행들이다. 문서는 "capability limit이 아니라 capacity와 uptime을 예산에 잡으라"고 말한다.
 - **하루가 갈수록 실효 지능이 떨어진다.** 상위 모델(Gemini 3.6 Flash·DeepSeek V4·Kimi K2.6 등)의 일 한도가 가장 작아, 소진되면 체인이 더 작고 약한 모델로 내려간다. 일 창이 비면(24시간 슬라이딩, Gemini는 태평양 자정) 회복한다. 지연은 제공자마다 크게 다르다(Cerebras·Groq는 매우 빠름). **SLA는 정의상 없다.**
 - **무료 티어는 예고 없이 바뀐다.** 카탈로그 갱신 전까지 429·인증 오류가 난다. live 설치는 며칠 안, 무료 설치는 30일 지연.
 - **고갈 시 클라이언트가 받는 것.** 시도 루프는 동기 고갈 시 `summarizeExhaustion()`으로 버킷 친화 메시지를 만든다(예: "All models exhausted: 5 routes checked (3 rate-limited or on cooldown, 2 no usable key configured). … Soonest reset ~2m."). 모든 모델이 컨텍스트 창 부족·요율 초과·쿨다운이면 그 어떤 것도 요청을 살리지 못한다.
