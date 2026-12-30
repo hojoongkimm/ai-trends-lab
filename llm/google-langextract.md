@@ -77,7 +77,7 @@ README의 첫 문단은 라이브러리의 목적을 분명히 적는다: "LangE
 `QAPromptGenerator.render`는 프롬프트를 다음 순서로 조립한다: `prompt_description` → (`additional_context`) → `Examples` → 각 예시의 `Q: {예시 텍스트}` / `A: {예시 추출을 포맷한 답}` → `Q: {청크 텍스트}` → `A: `. 즉 모델에게는 "같은 형식으로 질문에 답하라"는 Q&A 패턴을 보여 준다.
 
 - **예시 규칙** — README는 "Each `extraction_text` should ideally be verbatim from the example's `text` (no paraphrasing), listed in order of appearance"를 요구하고, 어긋나면 `Prompt alignment` 경고를 낸다. 다만 검증기는 정렬만 보며("The validator does not enforce rules 2–4 above"), 순서·클래스 일관성·속성 일관성은 지도 원칙이다.
-- **포맷 핸들러** — `FormatHandler`가 JSON·YAML을 모두 다루며, ```json 펜스·언펜스 본문을 정규식 `_FENCE_RE`로 추출하고, `<think>...</​think>` 블록을 지운다. YAML은 별칭(alias)을 금지한 안전 로더(`_NoAliasSafeLoader`)로 읽고, 파싱 실패 시 완화 경로(`_parse_with_fallback`)를 둔다.
+- **포맷 핸들러** — `FormatHandler`가 JSON·YAML을 모두 다루며, 삼중 백틱 `json` 펜스와 민감 없는 본문을 정규식 `_FENCE_RE`로 추출하고, 사고(think) 태그 블록을 지운다. YAML은 별칭(alias)을 금지한 안전 로더(`_NoAliasSafeLoader`)로 읽고, 파싱 실패 시 완화 경로(`_parse_with_fallback`)를 둔다.
 - **출력 스키마** — `output_schema`는 LangExtract JSON 출력 봉투를 기술한다. 최상위 `extractions` 배열, 각 항목은 클래스 이름 키(예: `condition`)와 `<class>_attributes` 객체, 그리고 `lx.schema.extractions_schema(...)`·`lx.schema.extraction_item_schema("condition", attributes={...})` 헬퍼가 `additionalProperties: False`를 붙여 OpenAI strict 모드에서도 동작하게 한다. 여러 클래스는 `anyOf`로 감싼다. 지원 범위는 Gemini·OpenAI이며 **Ollama는 현재 `output_schema`를 지원하지 않는다**. `output_schema`가 있으면 예시 없이도 호출할 수 있고, YAML·강제 펜스는 스키마와 함께 쓸 수 없다.
 - **라우팅과 기본값** — `gemini-3.5-flash`가 권장 기본값, 대량·비용 민감에는 `gemini-3.1-flash-lite` 권장. `temperature=None`이면 `language_model_params`/`config.provider_kwargs` 값, 그것도 없으면 모델 기본값을 쓴다.
 
@@ -87,7 +87,7 @@ README의 첫 문단은 라이브러리의 목적을 분명히 적는다: "LangE
 
 1. **정확 일치(기본 `exact_alignment_algorithm="dp"`)** — `_apply_monotonic_exact_matches`가 각 추출의 토큰열이 원문 토큰열에 나타나는 모든 시작 위치를 찾고, `_select_monotonic_matches`가 "추출 출력 순서를 지키는 비겹침 사슬" 중 **매칭 토큰 수 합이 최대**인 선택을 프런티어 DP로 고른다. 같은 점수면 더 일찍 끝나는 사슬을 택해, 같은 이름이 반복되는 원문에서 후보들이 차례대로 배정된다. 선택된 구간은 `MATCH_EXACT`가 된다.
 2. **difflib 부분 일치** — DP가 놓친 추출은 `difflib.SequenceMatcher`의 매칭 블록으로 시도한다. 추출 토큰 수가 블록 길이와 같으면 `MATCH_EXACT`, 추출이 더 길면(원문에 일부만 나타남) `accept_match_lesser=True`일 때 `MATCH_LESSER`로 받아들이고 아니면 버린다. 이를 위해 추출들을 구분자(delim)로 이어 붙여 한 번에 정렬한다.
-3. **LCS 퍼지 정렬(기본 `fuzzy_alignment_algorithm="lcs"`, `legacy`는 폐기 예정)** — 여전히 맞지 않은 추출만 대상으로, 소문자화와 가벼운 복수형 어간 제거(`s`로 끝나고 `ss`가 아니면 끝 글자 제거)로 정규화한 토큰열에서 **가장 좁은 부분수열 일치 구간**을 찾는다. `_best_lcs_spans`는 $O(n m^2)$ 시간·$O(m^2)$ 메모리 롤링 DP로, 각 매치 수 $k$마다 가장 짧은 원문 구간 $[s,e]$를 추적한다(같은 길이면 시작이 이른 쪽). 수용은 두 문턱을 모두 넘어야 한다.
+3. **LCS 퍼지 정렬(기본 `fuzzy_alignment_algorithm="lcs"`, `legacy`는 폐기 예정)** — 여전히 맞지 않은 추출만 대상으로, 소문자화와 가벼운 복수형 어간 제거(`s`로 끝나고 `ss`가 아니면 끝 글자 제거)로 정규화한 토큰열에서 **가장 좁은 부분수열 일치 구간**을 찾는다. `_best_lcs_spans`는 $O(n m^2)$ 시간과 $O(m^2)$ 메모리의 롤링 DP로, 각 매치 수 $k$마다 가장 짧은 원문 구간 $[s,e]$를 추적한다(같은 길이면 시작이 이른 쪽). 수용은 두 문턱을 모두 넘어야 한다.
 
 $$
 \mathrm{matches} \ge \max\left(1, \left\lceil \tau \cdot |E| \right\rceil\right), \qquad \frac{\mathrm{matches}}{e - s + 1} \ge \rho
@@ -149,7 +149,7 @@ $$
 | 정확 DP(기본) | 비겹침 monotonic 사슬 DP, 매칭 토큰 수 최대 | 추출별 원문 내 출현 위치 탐색 + 프런티어 DP | 추출 토큰열이 원문 토큰열과 완전 일치 | `MATCH_EXACT`, 정확 구간 |
 | difflib 부분 일치 | `SequenceMatcher` 매칭 블록, delim로 이어 붙인 배치 정렬 | difflib 휴리스틱 | 블록 길이 = 추출 길이 → EXACT, 블록 < 추출 → `accept_match_lesser` | `MATCH_EXACT` 또는 `MATCH_LESSER` |
 | LCS 퍼지(기본) | $O(n m^2)$ 롤링 DP, 매치 수별 최소 폭 구간 | $m \le 256$ 토큰, $n m^2 \le 25000000$ 연산 | 매치 수 $\ge \lceil 0.75 \cdot m \rceil$ 그리고 매치 수 / 구간 길이 $\ge 1/3$ | `MATCH_FUZZY` |
-| legacy 퍼지(폐기 예정) | difflib 비율 최대 창 탐색 | 창 크기 $m$..$n$ 전수 | 비율 $\ge 0.75$ | `MATCH_FUZZY` |
+| legacy 퍼지(폐기 예정) | difflib 비율 최대 창 탐색 | 창 크기 $m$에서 $n$까지 전수 | 비율 $\ge 0.75$ | `MATCH_FUZZY` |
 | 실패 | — | — | 모든 단계 불통과 | `char_interval = None`(호출자가 필터) |
 
 정규화는 소문자화와 "3자 초과·`s` 끝·`ss` 아님"일 때 끝 `s` 제거의 가벼운 복수형 어간 제거다. 즉 "blocks"와 "block"은 퍼지 단계에서 같아지고, 정확 DP에서는 원문 토큰을 소문자만 취해 일치시킨다.
